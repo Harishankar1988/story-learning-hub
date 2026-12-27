@@ -137,6 +137,26 @@
     .yt-btn:hover { transform: translateY(-2px); }
     .yt-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b91c1c; }
 
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--sky-dark);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 3px solid #bae6fd;
+      box-shadow: 0 4px 0 #bae6fd;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .back-link:hover { transform: translateY(-2px); }
+    .back-link:active { transform: translateY(2px); box-shadow: 0 2px 0 #bae6fd; }
+
     /* Audio Settings Bar */
     .audio-bar {
       margin-top: 18px;
@@ -746,6 +766,11 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-wrap">
+    <div>
+      <a class="back-link" href="../index.html">
+        <span aria-hidden="true">←</span> Back to All Stories
+      </a>
+    </div>
     <!-- Hero Header -->
     <header class="hero">
       <div class="hero-top">
