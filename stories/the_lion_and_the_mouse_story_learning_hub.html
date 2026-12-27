@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lion and the Mouse — Story Learning Hub</title>
+  <!-- Load kid-friendly rounded Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Comic Sans MS', 'system-ui', 'sans-serif'],
+            body: ['Nunito', 'Comic Sans MS', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBEB',
+            safari: {
+              yellow: '#FBBF24',
+              amber: '#F59E0B',
+              orange: '#F97316',
+              leaf: '#22C55E',
+              forest: '#15803D',
+              sky: '#38BDF8',
+              ocean: '#0284C7',
+              bark: '#78350F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', 'Comic Sans MS', system-ui, sans-serif;
+      background-color: #FFFBEB;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.20) 0%, transparent 26%),
+        radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.18) 0%, transparent 30%);
+      color: #451A03;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Comic Sans MS', system-ui, sans-serif;
+    }
+
+    /* Tactile playful buttons */
+    .btn-bouncy {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .btn-bouncy:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .card-lift {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Speaking highlight ring */
+    .speaking-active {
+      box-shadow: 0 0 0 5px #FBBF24, 0 10px 25px rgba(245, 158, 11, 0.35) !important;
+      border-color: #F59E0B !important;
+      transform: scale(1.02);
+    }
+
+    /* Gentle float for decorative jungle icons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Glowing knot pulse for Rescue the Lion game */
+    @keyframes knotPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9)); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 14px rgba(249, 115, 22, 1)); }
+    }
+    .knot-glow {
+      animation: knotPulse 1.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Smooth tab panel entrance */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab-panel {
+      animation: popIn 0.25s ease-out;
+    }
+
+    /* Ensure minimum comfortable tap targets */
+    button, select {
+      min-height: 48px;
+    }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- ======================== HEADER & SOURCE LINK ======================== -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 text-white shadow-xl border-4 border-emerald-700/20 p-5 sm:p-8 mb-5">
+      <!-- Decorative floating emojis -->
+      <span class="hidden sm:block absolute top-4 left-5 text-4xl opacity-80 animate-float" aria-hidden="true">🌿</span>
+      <span class="hidden sm:block absolute bottom-3 right-6 text-4xl opacity-80 animate-float" style="animation-delay: 1s;" aria-hidden="true">🌴</span>
+      <span class="hidden md:block absolute top-6 right-16 text-3xl opacity-75 animate-float" style="animation-delay: 0.5s;" aria-hidden="true">☀️</span>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div class="flex items-center justify-center bg-amber-100 border-4 border-amber-300 rounded-full w-24 h-24 sm:w-28 sm:h-28 shadow-lg text-5xl sm:text-6xl shrink-0">
+            <span aria-hidden="true">🦁</span><span class="text-3xl sm:text-4xl -ml-3 mt-6" aria-hidden="true">🐭</span>
+          </div>
+          <div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-sm">
+              The Lion and the Mouse
+            </h1>
+            <p class="text-lg sm:text-xl font-bold text-amber-100 mt-1">
+              Interactive Story Learning Hub
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center md:items-end gap-2 shrink-0">
+          <a
+            href="https://www.youtube.com/watch?v=sWLur9lJ97s"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="playChime('tap')"
+            class="btn-bouncy inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-display font-bold text-lg sm:text-xl shadow-lg border-b-4 border-red-700"
+          >
+            <svg class="w-7 h-7 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>Watch Story on YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Moral Banner -->
+      <div class="relative z-10 mt-5 bg-amber-300 text-amber-950 rounded-2xl px-4 py-3 border-2 border-amber-500/40 shadow-md flex flex-col sm:flex-row items-center justify-center gap-2 text-center font-display text-base sm:text-lg font-semibold">
+        <span class="text-2xl" aria-hidden="true">🌟</span>
+        <span>“A friend in need is a friend indeed! No one is too small to help.”</span>
+        <span class="text-2xl" aria-hidden="true">💛</span>
+      </div>
+    </header>
+
+    <!-- ======================== SMART EXPRESSIVE AUDIO BAR ======================== -->
+    <section aria-label="Audio Settings" class="rounded-3xl bg-white border-4 border-amber-200 shadow-lg p-4 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Label -->
+        <div class="flex items-center gap-2 font-display font-bold text-lg text-amber-900">
+          <span class="text-2xl" aria-hidden="true">🔊</span>
+          <span>Voice Helper</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center gap-3 flex-1 justify-start sm:justify-end">
+          <!-- Voice Select -->
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <label for="voice-select" class="text-sm font-extrabold text-amber-800 whitespace-nowrap">Voice:</label>
+            <select
+              id="voice-select"
+              aria-label="Choose speaking voice"
+              class="w-full sm:w-56 rounded-2xl border-2 border-amber-300 bg-amber-50 px-3 py-2 text-sm sm:text-base font-bold text-amber-950 focus:outline-none focus:ring-4 focus:ring-amber-300"
+            >
+              <option value="">Loading voices...</option>
+            </select>
+          </div>
+
+          <!-- Speed Toggle -->
+          <div class="flex items-center bg-amber-100 p-1 rounded-2xl border-2 border-amber-200" role="group" aria-label="Speech speed">
+            <button
+              id="speed-slow"
+              type="button"
+              onclick="setSpeed('slow')"
+              class="btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-amber-900"
+            >
+              🐢 Slow
+            </button>
+            <button
+              id="speed-normal"
+              type="button"
+              onclick="setSpeed('normal')"
+              class="btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-amber-400 text-amber-950 shadow"
+            >
+              🐇 Normal
+            </button>
+          </div>
+
+          <!-- Expression Toggle -->
+          <div class="flex items-center bg-sky-100 p-1 rounded-2xl border-2 border-sky-200" role="group" aria-label="Voice expression">
+            <button
+              id="expr-calm"
+              type="button"
+              onclick="setExpression('calm')"
+              class="btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-sky-900"
+            >
+              😌 Calm
+            </button>
+            <button
+              id="expr-excited"
+              type="button"
+              onclick="setExpression('excited')"
+              class="btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-sky-400 text-white shadow"
+            >
+              🤩 Excited
+            </button>
+          </div>
+
+          <!-- Test Voice Button -->
+          <button
+            type="button"
+            onclick="testVoice()"
+            class="btn-bouncy inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-orange-400 hover:bg-orange-500 text-white font-display font-bold text-base shadow-md border-b-4 border-orange-600"
+          >
+            <span>Test Voice</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BIG KID-FRIENDLY TABS ======================== -->
+    <nav aria-label="Learning Activities" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+      <button
+        id="tab-btn-vocab"
+        type="button"
+        onclick="switchTab('vocab')"
+        class="btn-bouncy flex items-center justify-center gap-3 px-5 py-4 rounded-3xl font-display font-bold text-xl border-b-4 transition-all bg-amber-400 text-amber-950 border-amber-600 shadow-lg"
+      >
+        <span class="text-3xl" aria-hidden="true">📚</span>
+        <span>1. Vocabulary (12)</span>
+      </button>
+
+      <button
+        id="tab-btn-quiz"
+        type="button"
+        onclick="switchTab('quiz')"
+        class="btn-bouncy flex items-center justify-center gap-3 px-5 py-4 rounded-3xl font-display font-bold text-xl border-b-4 transition-all bg-white text-sky-900 border-sky-200 hover:bg-sky-50 shadow"
+      >
+        <span class="text-3xl" aria-hidden="true">⭐</span>
+        <span>2. Story Quiz (9)</span>
+      </button>
+
+      <button
+        id="tab-btn-activities"
+        type="button"
+        onclick="switchTab('activities')"
+        class="btn-bouncy flex items-center justify-center gap-3 px-5 py-4 rounded-3xl font-display font-bold text-xl border-b-4 transition-all bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-50 shadow"
+      >
+        <span class="text-3xl" aria-hidden="true">🎮</span>
+        <span>3. Play &amp; Learn (6)</span>
+      </button>
+    </nav>
+
+    <!-- ======================== TAB 1: VOCABULARY ======================== -->
+    <main>
+      <section id="tab-vocab" class="tab-panel">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-3xl border-4 border-amber-200 p-4 sm:p-5 mb-6 shadow-md">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-amber-900">
+              Story Words
+            </h2>
+            <p class="text-base sm:text-lg text-amber-700 font-bold">
+              Tap any card button to hear the word and a story sentence!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="hearAllVocab()"
+              class="btn-bouncy inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-lg shadow-md border-b-4 border-emerald-700"
+            >
+              <span>▶️ Hear All Words</span>
+            </button>
+            <button
+              type="button"
+              onclick="stopSpeech()"
+              class="btn-bouncy inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-lg shadow-md border-b-4 border-rose-700"
+            >
+              <span>⏹️ Stop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 12 Vocabulary Cards Grid -->
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- ======================== TAB 2: INTERACTIVE QUIZ ======================== -->
+      <section id="tab-quiz" class="tab-panel hidden">
+        <div class="bg-white rounded-3xl border-4 border-sky-200 shadow-xl p-5 sm:p-8 max-w-4xl mx-auto">
+          <!-- Quiz Top Score Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="text-3xl" aria-hidden="true">🌟</span>
+              <span id="quiz-score-text" class="font-display font-bold text-2xl text-sky-900">0 / 9 Stars</span>
+            </div>
+            <div id="quiz-progress-label" class="font-display font-bold text-lg text-sky-700 bg-sky-100 px-4 py-1.5 rounded-full">
+              Question 1 of 9
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-5 bg-sky-100 rounded-full overflow-hidden border-2 border-sky-200 mb-6">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500 rounded-full" style="width: 11%;"></div>
+          </div>
+
+          <!-- Active Question Area -->
+          <div id="quiz-active-area">
+            <div class="text-center mb-6">
+              <div id="quiz-hint-emoji" class="text-6xl sm:text-7xl mb-3" aria-hidden="true">👑</div>
+              <h2 id="quiz-question-text" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-amber-950 mb-4 leading-snug">
+                Who is the king of the jungle?
+              </h2>
+              <button
+                type="button"
+                onclick="speakCurrentQuestion()"
+                class="btn-bouncy inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-lg shadow-md border-b-4 border-sky-700"
+              >
+                <span>🔊 Hear Question</span>
+              </button>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6"></div>
+
+            <!-- Feedback Banner -->
+            <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-center font-display font-bold text-xl sm:text-2xl mb-5 border-4"></div>
+
+            <!-- Next Button -->
+            <div class="flex justify-center">
+              <button
+                id="quiz-next-btn"
+                type="button"
+                onclick="nextQuizQuestion()"
+                class="hidden btn-bouncy px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-2xl shadow-lg border-b-4 border-emerald-700"
+              >
+                Next Question ➡️
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Completion Screen -->
+          <div id="quiz-complete-area" class="hidden text-center py-6">
+            <div class="text-7xl mb-3" aria-hidden="true">🏆🦁🐭</div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-amber-950 mb-3">
+              Hooray! You Finished the Quiz!
+            </h2>
+            <p id="quiz-final-score" class="text-2xl font-bold text-emerald-600 mb-4"></p>
+            <p class="text-lg sm:text-xl text-amber-800 font-bold mb-6">
+              You earned shiny stars for being such a great listener!
+            </p>
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="btn-bouncy px-8 py-4 rounded-3xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-2xl shadow-lg border-b-4 border-amber-600"
+            >
+              🔄 Play Again!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== TAB 3: CONCEPTS & ACTIVITIES ======================== -->
+      <section id="tab-activities" class="tab-panel hidden space-y-6">
+
+        <!-- Activity Selector Pills -->
+        <div class="bg-white rounded-3xl border-4 border-emerald-200 p-4 shadow-md">
+          <p class="font-display font-bold text-center text-emerald-900 text-lg mb-3">
+            Pick a Fun Jungle Game!
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button type="button" onclick="showActivity(1)" id="act-pill-1" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-500 text-white shadow border-b-4 border-emerald-700">1. Opposites</button>
+            <button type="button" onclick="showActivity(2)" id="act-pill-2" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200">2. Feelings</button>
+            <button type="button" onclick="showActivity(3)" id="act-pill-3" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200">3. Rhymes</button>
+            <button type="button" onclick="showActivity(4)" id="act-pill-4" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200">4. Counting</button>
+            <button type="button" onclick="showActivity(5)" id="act-pill-5" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200">5. Story Order</button>
+            <button type="button" onclick="showActivity(6)" id="act-pill-6" class="btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200">6. Rescue Lion!</button>
+          </div>
+        </div>
+
+        <!-- Activity 1: Opposites (Big vs Tiny) -->
+        <div id="activity-1" class="bg-white rounded-3xl border-4 border-amber-200 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-amber-900 mb-2">
+            ⚖️ Opposites: Big Lion vs. Tiny Mouse
+          </h2>
+          <p class="text-center text-amber-700 font-bold text-lg mb-6">
+            Tap any pair to hear the opposite words!
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Big vs Tiny -->
+            <button type="button" onclick="playChime('tap'); speakText('Big! The lion is big. Tiny! The mouse is tiny!')" class="btn-bouncy card-lift rounded-3xl bg-amber-50 border-4 border-amber-300 p-5 text-center shadow">
+              <div class="flex items-center justify-around mb-3">
+                <div><div class="text-6xl">🦁</div><div class="font-display font-bold text-2xl text-amber-900">Big</div></div>
+                <div class="text-2xl font-bold text-amber-500">vs</div>
+                <div><div class="text-3xl mt-4">🐭</div><div class="font-display font-bold text-xl text-sky-900 mt-1">Tiny</div></div>
+              </div>
+              <span class="inline-block bg-amber-400 text-amber-950 font-display font-bold px-4 py-1.5 rounded-full text-base">🔊 Tap to Hear!</span>
+            </button>
+            <!-- Loud vs Quiet -->
+            <button type="button" onclick="playChime('tap'); speakText('Loud! The lion has a loud roar. Quiet! The mouse is quiet!')" class="btn-bouncy card-lift rounded-3xl bg-sky-50 border-4 border-sky-300 p-5 text-center shadow">
+              <div class="flex items-center justify-around mb-3">
+                <div><div class="text-5xl">📢</div><div class="font-display font-bold text-2xl text-amber-900">Loud</div></div>
+                <div class="text-2xl font-bold text-sky-500">vs</div>
+                <div><div class="text-5xl">🤫</div><div class="font-display font-bold text-2xl text-sky-900">Quiet</div></div>
+              </div>
+              <span class="inline-block bg-sky-400 text-white font-display font-bold px-4 py-1.5 rounded-full text-base">🔊 Tap to Hear!</span>
+            </button>
+            <!-- Strong vs Fast -->
+            <button type="button" onclick="playChime('tap'); speakText('Strong! The lion is strong. Fast! The little mouse is fast!')" class="btn-bouncy card-lift rounded-3xl bg-emerald-50 border-4 border-emerald-300 p-5 text-center shadow">
+              <div class="flex items-center justify-around mb-3">
+                <div><div class="text-5xl">💪</div><div class="font-display font-bold text-2xl text-emerald-900">Strong</div></div>
+                <div class="text-2xl font-bold text-emerald-500">vs</div>
+                <div><div class="text-5xl">💨</div><div class="font-display font-bold text-2xl text-orange-800">Fast</div></div>
+              </div>
+              <span class="inline-block bg-emerald-500 text-white font-display font-bold px-4 py-1.5 rounded-full text-base">🔊 Tap to Hear!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Activity 2: Feelings Match -->
+        <div id="activity-2" class="hidden bg-white rounded-3xl border-4 border-pink-200 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-pink-900 mb-2">
+            😊 Feelings Match
+          </h2>
+          <p class="text-center text-pink-700 font-bold text-lg mb-6">
+            Tap a story scene to hear how the lion felt!
+          </p>
+          <div id="feelings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Activity 3: Rhyming Words -->
+        <div id="activity-3" class="hidden bg-white rounded-3xl border-4 border-purple-200 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-purple-900 mb-2">
+            🎵 Rhyming Words
+          </h2>
+          <p class="text-center text-purple-700 font-bold text-lg mb-5">
+            Tap the word that sounds like the big story word!
+          </p>
+          <div id="rhyme-container" class="max-w-2xl mx-auto text-center"></div>
+        </div>
+
+        <!-- Activity 4: Counting Practice -->
+        <div id="activity-4" class="hidden bg-white rounded-3xl border-4 border-sky-200 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-sky-900 mb-2">
+            🔢 Jungle Counting Practice
+          </h2>
+          <p class="text-center text-sky-700 font-bold text-lg mb-6">
+            Tap each group to count out loud together!
+          </p>
+          <div id="counting-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Activity 5: Story Sequence -->
+        <div id="activity-5" class="hidden bg-white rounded-3xl border-4 border-orange-200 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-orange-900 mb-2">
+            📖 Story Sequence: What Happened First?
+          </h2>
+          <p class="text-center text-orange-700 font-bold text-lg mb-5">
+            Tap the story pictures in order from 1 to 4!
+          </p>
+          <div id="sequence-status" class="text-center font-display font-bold text-xl text-emerald-700 mb-4">
+            Tap what happens FIRST (Step 1)!
+          </div>
+          <div id="sequence-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5"></div>
+          <div class="text-center">
+            <button type="button" onclick="resetSequence()" class="btn-bouncy px-6 py-3 rounded-2xl bg-orange-400 hover:bg-orange-500 text-white font-display font-bold text-lg shadow border-b-4 border-orange-600">
+              🔄 Try Order Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Activity 6: Rescue the Lion (Interactive Net Cutter) -->
+        <div id="activity-6" class="hidden bg-white rounded-3xl border-4 border-emerald-300 shadow-lg p-5 sm:p-8">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-center text-emerald-900 mb-2">
+            🐭 Rescue the Lion!
+          </h2>
+          <p id="rescue-instruction" class="text-center text-emerald-700 font-bold text-lg mb-4">
+            Tap all 6 glowing knots so the little mouse can chew the net and free the lion!
+          </p>
+
+          <!-- Counter -->
+          <div class="flex justify-center mb-4">
+            <span id="rescue-counter" class="bg-amber-100 border-2 border-amber-400 text-amber-950 font-display font-bold text-xl px-5 py-2 rounded-full">
+              Knots Left: 6
+            </span>
+          </div>
+
+          <!-- Interactive SVG Scene -->
+          <div class="max-w-lg mx-auto rounded-3xl bg-gradient-to-b from-sky-200 via-green-200 to-emerald-400 border-4 border-emerald-600/30 p-3 shadow-inner">
+            <svg id="rescue-svg" viewBox="0 0 400 320" class="w-full h-auto block select-none">
+              <!-- Ground / Grass -->
+              <ellipse cx="200" cy="275" rx="175" ry="38" fill="#16A34A" opacity="0.55" />
+              <!-- Lion in the center -->
+              <text x="200" y="195" text-anchor="middle" font-size="115" id="rescue-lion-emoji">🦁</text>
+              <!-- Little Helper Mouse -->
+              <text x="68" y="255" text-anchor="middle" font-size="56" id="rescue-mouse-emoji">🐭</text>
+
+              <!-- Net Ropes (fade out as knots are cut) -->
+              <g id="net-ropes" stroke="#78350F" stroke-width="6" stroke-linecap="round" opacity="0.9">
+                <line id="rope-1" x1="120" y1="75" x2="280" y2="235" />
+                <line id="rope-2" x1="280" y1="75" x2="120" y2="235" />
+                <line id="rope-3" x1="110" y1="155" x2="290" y2="155" />
+                <line id="rope-4" x1="200" y1="65" x2="200" y2="245" />
+                <line id="rope-5" x1="130" y1="105" x2="270" y2="105" />
+                <line id="rope-6" x1="130" y1="205" x2="270" y2="205" />
+              </g>
+
+              <!-- 6 Glowing Tappable Knots -->
+              <g id="net-knots">
+                <g class="knot-glow" onclick="cutKnot(1)" transform="translate(135, 105)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+                <g class="knot-glow" onclick="cutKnot(2)" transform="translate(265, 105)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+                <g class="knot-glow" onclick="cutKnot(3)" transform="translate(200, 105)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+                <g class="knot-glow" onclick="cutKnot(4)" transform="translate(135, 205)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+                <g class="knot-glow" onclick="cutKnot(5)" transform="translate(265, 205)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+                <g class="knot-glow" onclick="cutKnot(6)" transform="translate(200, 205)">
+                  <circle r="20" fill="#FBBF24" stroke="#B45309" stroke-width="4" />
+                  <text y="7" text-anchor="middle" font-size="20">✂️</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div id="rescue-success" class="hidden text-center mt-5">
+            <p class="font-display font-bold text-2xl sm:text-3xl text-emerald-700 mb-3">
+              🎉 Yay! The Lion is FREE! Best Friends Forever! 🦁💛🐭
+            </p>
+            <button type="button" onclick="resetRescueGame()" class="btn-bouncy px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-xl shadow border-b-4 border-amber-600">
+              🔄 Play Again!
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-sm font-bold text-amber-800/80">
+      Made with 💛 for little learners • “No one is too small to help!”
+    </footer>
+  </div>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script>
+    /* =========================================================================
+       1. WARM CHIMES (Web Audio API - ONLY sine/triangle, smooth envelopes)
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, gainPeak = 0.14, type = 'sine') {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type === 'triangle' ? 'triangle' : 'sine'; // strictly sine/triangle
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playChime(kind) {
+      if (kind === 'tap') {
+        playTone(587.33, 0, 0.16, 0.10, 'sine'); // D5 soft marimba tap
+      } else if (kind === 'correct') {
+        playTone(523.25, 0.00, 0.24, 0.13, 'sine'); // C5
+        playTone(659.25, 0.10, 0.26, 0.13, 'triangle'); // E5
+        playTone(783.99, 0.20, 0.34, 0.14, 'sine'); // G5
+        playTone(1046.5, 0.32, 0.45, 0.13, 'sine'); // C6
+      } else if (kind === 'wrong') {
+        playTone(329.63, 0.00, 0.22, 0.09, 'sine'); // E4 gentle boop
+        playTone(293.66, 0.14, 0.28, 0.08, 'triangle'); // D4
+      } else if (kind === 'snip') {
+        playTone(740, 0.00, 0.12, 0.11, 'triangle');
+        playTone(987, 0.07, 0.18, 0.11, 'sine');
+      }
+    }
+
+    /* =========================================================================
+       2. SMART EXPRESSIVE SPEECH SYNTHESIS
+       ========================================================================= */
+    const synth = window.speechSynthesis || null;
+    let availableVoices = [];
+    let selectedVoiceURI = '';
+    let speechSpeed = 'normal';     // 'slow' (0.76) | 'normal' (0.94)
+    let speechExpression = 'excited'; // 'calm' | 'excited' (default Excited)
+    let isReadingAll = false;
+    let speechQueueTimer = null;
+
+    const BANNED_VOICES = [
+      'fred', 'zarvox', 'bubbles', 'albert', 'bad news', 'bells', 'boing',
+      'deranged', 'good news', 'hysterical', 'junior', 'organ', 'pipe organ',
+      'trinoids', 'whisper', 'wobble'
+    ];
+
+    /**
+     * MUST strip ALL Unicode emojis, pictographs, variation selectors, and extra whitespace
+     * before passing text to speechSynthesis so emojis are never read aloud.
+     */
+    function sanitizeForSpeech(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji}\u200D\uFE0E\uFE0F]/gu, '')
+        .replace(/[\u2600-\u27BF]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function scoreVoice(voice) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      let score = 0;
+      if (lang.startsWith('en-us') || lang.startsWith('en-gb') || lang.startsWith('en-in')) score += 30;
+      else if (lang.startsWith('en')) score += 20;
+      if (voice.localService) score += 10;
+      if (name.includes('natural') || name.includes('enhanced') || name.includes('premium')) score += 25;
+      if (name.includes('samantha') || name.includes('aria') || name.includes('jenny') || name.includes('karen') || name.includes('moira') || name.includes('google us english') || name.includes('google uk english female')) score += 20;
+      return score;
+    }
+
+    function populateVoices() {
+      const select = document.getElementById('voice-select');
+      if (!synth || !select) return;
+      const raw = synth.getVoices() || [];
+      const filtered = raw.filter(v => {
+        const lower = (v.name || '').toLowerCase();
+        const isEnglish = (v.lang || '').toLowerCase().startsWith('en');
+        const isBanned = BANNED_VOICES.some(b => lower.includes(b));
+        return isEnglish && !isBanned;
+      });
+
+      filtered.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      availableVoices = filtered;
+
+      if (filtered.length === 0) {
+        select.innerHTML = '<option value="">Default Device Voice</option>';
+        return;
+      }
+
+      select.innerHTML = filtered.map(v => {
+        const label = `${v.name} (${v.lang})`;
+        return `<option value="${v.voiceURI}">${label}</option>`;
+      }).join('');
+
+      if (!selectedVoiceURI || !filtered.some(v => v.voiceURI === selectedVoiceURI)) {
+        selectedVoiceURI = filtered[0].voiceURI;
+      }
+      select.value = selectedVoiceURI;
+    }
+
+    if (synth) {
+      populateVoices();
+      if (typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = populateVoices;
+      }
+    }
+
+    document.getElementById('voice-select').addEventListener('change', (e) => {
+      selectedVoiceURI = e.target.value;
+      playChime('tap');
+    });
+
+    function setSpeed(mode) {
+      speechSpeed = mode;
+      playChime('tap');
+      const slowBtn = document.getElementById('speed-slow');
+      const normBtn = document.getElementById('speed-normal');
+      if (mode === 'slow') {
+        slowBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-amber-400 text-amber-950 shadow';
+        normBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-amber-900';
+      } else {
+        normBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-amber-400 text-amber-950 shadow';
+        slowBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-amber-900';
+      }
+    }
+
+    function setExpression(mode) {
+      speechExpression = mode;
+      playChime('tap');
+      const calmBtn = document.getElementById('expr-calm');
+      const excBtn = document.getElementById('expr-excited');
+      if (mode === 'calm') {
+        calmBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-sky-400 text-white shadow';
+        excBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-sky-900';
+      } else {
+        excBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors bg-sky-400 text-white shadow';
+        calmBtn.className = 'btn-bouncy px-3.5 py-2 rounded-xl font-display font-semibold text-sm sm:text-base transition-colors text-sky-900';
+      }
+    }
+
+    function stopSpeech() {
+      isReadingAll = false;
+      if (speechQueueTimer) {
+        clearTimeout(speechQueueTimer);
+        speechQueueTimer = null;
+      }
+      if (synth) synth.cancel();
+      document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+    }
+
+    /**
+     * Clause-by-clause prosody: splits longer lines into clauses and gently varies
+     * pitch/energy on exclamation marks (!) and questions (?).
+     */
+    function speakText(rawText, onEndCallback = null) {
+      if (!synth) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      const clean = sanitizeForSpeech(rawText);
+      if (!clean) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      synth.cancel();
+
+      const clauses = clean
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const baseRate = speechSpeed === 'slow' ? 0.76 : 0.94;
+      const basePitch = speechExpression === 'excited' ? 1.12 : 1.0;
+      const chosenVoice = availableVoices.find(v => v.voiceURI === selectedVoiceURI) || null;
+
+      let idx = 0;
+      function speakNextClause() {
+        if (idx >= clauses.length) {
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+        const chunk = clauses[idx++];
+        const utter = new SpeechSynthesisUtterance(chunk);
+        if (chosenVoice) utter.voice = chosenVoice;
+
+        let pitch = basePitch;
+        let rate = baseRate;
+        if (chunk.endsWith('!')) {
+          pitch = Math.min(1.38, basePitch + (speechExpression === 'excited' ? 0.14 : 0.06));
+          rate = baseRate * (speechExpression === 'excited' ? 1.04 : 1.0);
+        } else if (chunk.endsWith('?')) {
+          pitch = Math.min(1.35, basePitch + 0.12);
+          rate = baseRate * 0.97;
+        }
+        utter.pitch = pitch;
+        utter.rate = rate;
+        utter.volume = 1;
+
+        utter.onend = () => {
+          speechQueueTimer = setTimeout(speakNextClause, 90);
+        };
+        utter.onerror = () => {
+          if (onEndCallback) onEndCallback();
+        };
+        synth.speak(utter);
+      }
+
+      speakNextClause();
+    }
+
+    function testVoice() {
+      playChime('tap');
+      speakText('Hello friend! Let us learn about the big lion and the tiny mouse!');
+    }
+
+    /* =========================================================================
+       3. CONFETTI BURST ANIMATION
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#FBBF24', '#22C55E', '#38BDF8', '#F97316', '#EC4899', '#A855F7'];
+      for (let i = 0; i < 65; i++) {
+        confettiPieces.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 11 - 4,
+          size: 7 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          life: 90 + Math.random() * 40
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        requestAnimationFrame(updateConfetti);
+      }
+    }
+
+    function updateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.life > 0);
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.rot += p.vRot;
+        p.life -= 1;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      }
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(updateConfetti);
+      } else {
+        confettiRunning = false;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* =========================================================================
+       4. TAB SWITCHING
+       ========================================================================= */
+    function switchTab(tabName) {
+      stopSpeech();
+      playChime('tap');
+
+      ['vocab', 'quiz', 'activities'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          const activeClass = t === 'vocab'
+            ? 'bg-amber-400 text-amber-950 border-amber-600 shadow-lg'
+            : t === 'quiz'
+              ? 'bg-sky-400 text-white border-sky-600 shadow-lg'
+              : 'bg-emerald-500 text-white border-emerald-700 shadow-lg';
+          btn.className = `btn-bouncy flex items-center justify-center gap-3 px-5 py-4 rounded-3xl font-display font-bold text-xl border-b-4 transition-all ${activeClass}`;
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'btn-bouncy flex items-center justify-center gap-3 px-5 py-4 rounded-3xl font-display font-bold text-xl border-b-4 transition-all bg-white text-amber-900 border-amber-200 hover:bg-amber-50 shadow';
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. TAB 1: VOCABULARY (12 WORDS)
+       ========================================================================= */
+    const VOCAB_WORDS = [
+      { word: 'Lion', guide: 'LY-un', emoji: '🦁', sentence: 'The lion is the king of the jungle.', bg: 'bg-amber-50', border: 'border-amber-300', btn: 'bg-amber-400 border-amber-600 text-amber-950' },
+      { word: 'Mouse', guide: 'MOWS', emoji: '🐭', sentence: 'A little mouse ran up and down.', bg: 'bg-sky-50', border: 'border-sky-300', btn: 'bg-sky-400 border-sky-600 text-white' },
+      { word: 'Jungle', guide: 'JUN-gul', emoji: '🌴', sentence: 'The lion lived in the green jungle.', bg: 'bg-emerald-50', border: 'border-emerald-300', btn: 'bg-emerald-500 border-emerald-700 text-white' },
+      { word: 'King', guide: 'KING', emoji: '👑', sentence: 'Everyone calls the lion the king.', bg: 'bg-yellow-50', border: 'border-yellow-300', btn: 'bg-yellow-400 border-yellow-600 text-yellow-950' },
+      { word: 'Sleep', guide: 'SLEEP', emoji: '😴', sentence: 'The lion was fast asleep.', bg: 'bg-indigo-50', border: 'border-indigo-300', btn: 'bg-indigo-400 border-indigo-600 text-white' },
+      { word: 'Paw', guide: 'PAW', emoji: '🐾', sentence: 'The lion caught the mouse with his huge paw.', bg: 'bg-orange-50', border: 'border-orange-300', btn: 'bg-orange-400 border-orange-600 text-white' },
+      { word: 'Roar', guide: 'ROR', emoji: '📢', sentence: 'The lion roared loudly in the net.', bg: 'bg-rose-50', border: 'border-rose-300', btn: 'bg-rose-400 border-rose-600 text-white' },
+      { word: 'Net', guide: 'NET', emoji: '🕸️', sentence: "The lion got caught in a hunter's net.", bg: 'bg-stone-100', border: 'border-stone-300', btn: 'bg-stone-500 border-stone-700 text-white' },
+      { word: 'Teeth', guide: 'TEETH', emoji: '🦷', sentence: 'The mouse chewed the net with its tiny teeth.', bg: 'bg-cyan-50', border: 'border-cyan-300', btn: 'bg-cyan-500 border-cyan-700 text-white' },
+      { word: 'Kind', guide: 'KYND', emoji: '💛', sentence: 'The lion was kind and set the mouse free.', bg: 'bg-pink-50', border: 'border-pink-300', btn: 'bg-pink-400 border-pink-600 text-white' },
+      { word: 'Help', guide: 'HELP', emoji: '🤝', sentence: 'Even a small friend can help you.', bg: 'bg-lime-50', border: 'border-lime-300', btn: 'bg-lime-500 border-lime-700 text-white' },
+      { word: 'Friend', guide: 'FREND', emoji: '🥰', sentence: 'The lion and the mouse became best friends.', bg: 'bg-fuchsia-50', border: 'border-fuchsia-300', btn: 'bg-fuchsia-400 border-fuchsia-600 text-white' }
+    ];
+
+    function renderVocab() {
+      const grid = document.getElementById('vocab-grid');
+      grid.innerHTML = VOCAB_WORDS.map((item, i) => `
+        <article id="vocab-card-${i}" class="card-lift rounded-3xl ${item.bg} border-4 ${item.border} shadow-md p-5 flex flex-col justify-between text-center">
+          <div>
+            <div class="text-6xl sm:text-7xl mb-2" aria-hidden="true">${item.emoji}</div>
+            <h3 class="text-3xl font-display font-bold text-amber-950">${item.word}</h3>
+            <p class="inline-block bg-white/90 border-2 border-amber-200 rounded-full px-3.5 py-1 text-base font-extrabold text-amber-800 mt-1 mb-3">
+              ${item.guide}
+            </p>
+            <p class="text-lg font-bold text-amber-950/90 leading-snug mb-4">
+              “${item.sentence}”
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="hearVocabCard(${i})"
+            class="btn-bouncy w-full py-3 rounded-2xl font-display font-bold text-lg shadow border-b-4 ${item.btn}"
+          >
+            🔊 Hear It!
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function hearVocabCard(index) {
+      stopSpeech();
+      playChime('tap');
+      const card = document.getElementById(`vocab-card-${index}`);
+      if (card) card.classList.add('speaking-active');
+      const item = VOCAB_WORDS[index];
+      speakText(`${item.word}! ${item.sentence}`, () => {
+        if (card) card.classList.remove('speaking-active');
+      });
+    }
+
+    function hearAllVocab() {
+      stopSpeech();
+      isReadingAll = true;
+      playChime('tap');
+      let i = 0;
+
+      function nextWord() {
+        if (!isReadingAll || i >= VOCAB_WORDS.length) {
+          isReadingAll = false;
+          document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+          return;
+        }
+        const card = document.getElementById(`vocab-card-${i}`);
+        document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+        if (card) {
+          card.classList.add('speaking-active');
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        const item = VOCAB_WORDS[i];
+        i++;
+        speakText(`${item.word}! ${item.sentence}`, () => {
+          if (isReadingAll) {
+            speechQueueTimer = setTimeout(nextWord, 480);
+          }
+        });
+      }
+
+      nextWord();
+    }
+
+    /* =========================================================================
+       6. TAB 2: INTERACTIVE QUIZ (9 QUESTIONS)
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      { q: 'Who is the king of the jungle?', hint: '👑', options: [{ text: 'Lion', emoji: '🦁' }, { text: 'Mouse', emoji: '🐭' }, { text: 'Frog', emoji: '🐸' }], answer: 0 },
+      { q: 'What was the lion doing when the mouse ran on him?', hint: '💤', options: [{ text: 'Sleeping', emoji: '😴' }, { text: 'Dancing', emoji: '💃' }, { text: 'Swimming', emoji: '🏊' }], answer: 0 },
+      { q: 'How did the lion feel when the mouse woke him up?', hint: '🦁', options: [{ text: 'Angry', emoji: '😡' }, { text: 'Sleepy', emoji: '🥱' }, { text: 'Silly', emoji: '🤪' }], answer: 0 },
+      { q: 'What did the lion use to catch the little mouse?', hint: '🐭', options: [{ text: 'Huge paw', emoji: '🐾' }, { text: 'Tiny tail', emoji: '🐍' }, { text: 'Big hat', emoji: '🎩' }], answer: 0 },
+      { q: 'What did the lion do after the mouse said "Please forgive me"?', hint: '💛', options: [{ text: 'Set the mouse free', emoji: '🏃' }, { text: 'Took a bath', emoji: '🛁' }, { text: 'Ate a banana', emoji: '🍌' }], answer: 0 },
+      { q: 'What did the lion get caught in a few days later?', hint: '😮', options: [{ text: "A hunter's net", emoji: '🕸️' }, { text: 'A big box', emoji: '📦' }, { text: 'A puddle', emoji: '💧' }], answer: 0 },
+      { q: 'How did the mouse help the lion get free?', hint: '🐭', options: [{ text: 'Chewed the net with tiny teeth', emoji: '🦷' }, { text: 'Sang a song', emoji: '🎵' }, { text: 'Blew a bubble', emoji: '🫧' }], answer: 0 },
+      { q: 'What did the lion and mouse become at the end?', hint: '❤️', options: [{ text: 'Friends', emoji: '🤝' }, { text: 'Enemies', emoji: '😠' }, { text: 'Neighbors', emoji: '🏠' }], answer: 0 },
+      { q: 'What does this story teach us?', hint: '🌟', options: [{ text: 'A friend in need is a friend indeed', emoji: '💛' }, { text: 'Never share toys', emoji: '🧸' }, { text: 'Lions love hats', emoji: '🎩' }], answer: 0 }
+    ];
+
+    const PRAISE_PHRASES = ['Yay! Great job!', 'Woohoo! You got it!', 'Awesome!'];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      document.getElementById('quiz-hint-emoji').textContent = q.hint;
+      document.getElementById('quiz-question-text').textContent = q.q;
+      document.getElementById('quiz-progress-label').textContent = `Question ${quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round(((quizIndex + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+      document.getElementById('quiz-score-text').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length} Stars`;
+      document.getElementById('quiz-feedback').className = 'hidden';
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = q.options.map((opt, idx) => `
+        <button
+          id="quiz-opt-${idx}"
+          type="button"
+          onclick="answerQuiz(${idx})"
+          class="btn-bouncy card-lift flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-amber-50 hover:bg-amber-100 border-4 border-amber-300 shadow-md min-h-[140px]"
+        >
+          <span class="text-5xl sm:text-6xl" aria-hidden="true">${opt.emoji}</span>
+          <span class="font-display font-bold text-xl text-amber-950 leading-tight">${opt.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function speakCurrentQuestion() {
+      playChime('tap');
+      const q = QUIZ_QUESTIONS[quizIndex];
+      speakText(q.q);
+    }
+
+    function answerQuiz(chosenIdx) {
+      if (quizAnswered) return;
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const feedback = document.getElementById('quiz-feedback');
+      const chosenBtn = document.getElementById(`quiz-opt-${chosenIdx}`);
+
+      if (chosenIdx === q.answer) {
+        quizAnswered = true;
+        quizScore++;
+        playChime('correct');
+        launchConfetti();
+        document.getElementById('quiz-score-text').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length} Stars`;
+        chosenBtn.className = 'flex flex-col items-center justify-center gap-2 p-5 rounded-3xl bg-emerald-100 border-4 border-emerald-500 shadow-lg min-h-[140px] scale-105';
+        const praise = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+        feedback.textContent = `🌟 ${praise}`;
+        feedback.className = 'rounded-2xl p-4 text-center font-display font-bold text-2xl mb-5 border-4 bg-emerald-50 border-emerald-400 text-emerald-800';
+        speakText(praise);
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? 'See My Stars! 🏆' : 'Next Question ➡️';
+        nextBtn.classList.remove('hidden');
+      } else {
+        playChime('wrong');
+        chosenBtn.classList.add('opacity-60');
+        feedback.textContent = '💛 Almost! Try again!';
+        feedback.className = 'rounded-2xl p-4 text-center font-display font-bold text-2xl mb-5 border-4 bg-amber-50 border-amber-400 text-amber-800';
+        speakText('Almost! Try again!');
+      }
+    }
+
+    function nextQuizQuestion() {
+      playChime('tap');
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quiz-active-area').classList.add('hidden');
+        document.getElementById('quiz-complete-area').classList.remove('hidden');
+        document.getElementById('quiz-final-score').textContent = `You got ${quizScore} out of ${QUIZ_QUESTIONS.length} Stars!`;
+        playChime('correct');
+        launchConfetti();
+        speakText(`Hooray! You earned ${quizScore} out of ${QUIZ_QUESTIONS.length} stars!`);
+      }
+    }
+
+    function resetQuiz() {
+      playChime('tap');
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-complete-area').classList.add('hidden');
+      document.getElementById('quiz-active-area').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    /* =========================================================================
+       7. TAB 3: CONCEPTS & ACTIVITIES (6 PLAYFUL ACTIVITIES)
+       ========================================================================= */
+    function showActivity(num) {
+      playChime('tap');
+      for (let i = 1; i <= 6; i++) {
+        const panel = document.getElementById(`activity-${i}`);
+        const pill = document.getElementById(`act-pill-${i}`);
+        if (i === num) {
+          panel.classList.remove('hidden');
+          pill.className = 'btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-500 text-white shadow border-b-4 border-emerald-700';
+        } else {
+          panel.classList.add('hidden');
+          pill.className = 'btn-bouncy px-3 py-3 rounded-2xl font-display font-bold text-sm sm:text-base bg-emerald-50 text-emerald-900 border-2 border-emerald-200';
+        }
+      }
+    }
+
+    // Activity 2: Feelings Match
+    const FEELINGS = [
+      { scene: 'Sleeping', feeling: 'Peaceful', emoji: '😴', moodEmoji: '😌', line: 'When the lion was sleeping, he felt peaceful.', bg: 'bg-indigo-50 border-indigo-300' },
+      { scene: 'Woken up', feeling: 'Angry', emoji: '🦁', moodEmoji: '😡', line: 'When the mouse woke him up, he felt angry.', bg: 'bg-rose-50 border-rose-300' },
+      { scene: 'Caught in net', feeling: 'Scared', emoji: '🕸️', moodEmoji: '😨', line: 'When caught in the net, he felt scared.', bg: 'bg-amber-50 border-amber-300' },
+      { scene: 'Freed by mouse', feeling: 'Happy', emoji: '🎉', moodEmoji: '😄', line: 'When the mouse freed him, he felt happy!', bg: 'bg-emerald-50 border-emerald-300' }
+    ];
+    function renderFeelings() {
+      document.getElementById('feelings-grid').innerHTML = FEELINGS.map(f => `
+        <button type="button" onclick="playChime('tap'); speakText('${f.line}')" class="btn-bouncy card-lift rounded-3xl border-4 ${f.bg} p-5 text-center shadow">
+          <div class="text-5xl mb-2">${f.emoji} ➡️ ${f.moodEmoji}</div>
+          <div class="font-display font-bold text-xl text-amber-950">${f.scene}</div>
+          <div class="font-display font-bold text-2xl text-pink-700 mt-1">${f.feeling}</div>
+        </button>
+      `).join('');
+    }
+
+    // Activity 3: Rhyming Words
+    const RHYMES = [
+      { word: 'Mouse', emoji: '🐭', target: 'House', options: [{ w: 'House', e: '🏠' }, { w: 'Car', e: '🚗' }, { w: 'Tree', e: '🌳' }] },
+      { word: 'King', emoji: '👑', target: 'Sing', options: [{ w: 'Dog', e: '🐶' }, { w: 'Sing', e: '🎤' }, { w: 'Sun', e: '☀️' }] },
+      { word: 'Net', emoji: '🕸️', target: 'Pet', options: [{ w: 'Pet', e: '🐱' }, { w: 'Ball', e: '⚽' }, { w: 'Moon', e: '🌙' }] },
+      { word: 'Paw', emoji: '🐾', target: 'Saw', options: [{ w: 'Cup', e: '🥤' }, { w: 'Hat', e: '👒' }, { w: 'Saw', e: '👀' }] }
+    ];
+    let rhymeIdx = 0;
+    function renderRhyme() {
+      const r = RHYMES[rhymeIdx];
+      document.getElementById('rhyme-container').innerHTML = `
+        <div class="bg-purple-50 border-4 border-purple-300 rounded-3xl p-5 mb-5">
+          <div class="text-6xl mb-1">${r.emoji}</div>
+          <div class="font-display font-bold text-3xl text-purple-950">${r.word}</div>
+          <button type="button" onclick="playChime('tap'); speakText('What rhymes with ${r.word}?')" class="btn-bouncy mt-3 px-5 py-2 rounded-full bg-purple-500 text-white font-display font-bold">🔊 Hear Word</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          ${r.options.map(opt => `
+            <button type="button" onclick="checkRhyme('${opt.w}')" class="btn-bouncy card-lift rounded-3xl bg-white border-4 border-purple-200 hover:border-purple-400 p-4 shadow">
+              <div class="text-5xl mb-1">${opt.e}</div>
+              <div class="font-display font-bold text-xl text-purple-900">${opt.w}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div id="rhyme-feedback" class="font-display font-bold text-xl text-purple-800 min-h-[32px]"></div>
+      `;
+    }
+    function checkRhyme(choice) {
+      const r = RHYMES[rhymeIdx];
+      const fb = document.getElementById('rhyme-feedback');
+      if (choice === r.target) {
+        playChime('correct');
+        launchConfetti();
+        fb.textContent = `🎉 Yes! ${r.word} and ${r.target} rhyme!`;
+        speakText(`Yes! ${r.word} and ${r.target} rhyme!`);
+        setTimeout(() => {
+          rhymeIdx = (rhymeIdx + 1) % RHYMES.length;
+          renderRhyme();
+        }, 1600);
+      } else {
+        playChime('wrong');
+        fb.textContent = 'Almost! Try another word!';
+        speakText('Almost! Try another word!');
+      }
+    }
+
+    // Activity 4: Counting Practice
+    const COUNTS = [
+      { count: 1, label: '1 Lion', emojis: '🦁', text: 'One! One big lion!' },
+      { count: 2, label: '2 Ears', emojis: '👂 👂', text: 'One, two! Two ears!' },
+      { count: 3, label: '3 Flowers', emojis: '🌸 🌼 🌺', text: 'One, two, three! Three jungle flowers!' },
+      { count: 4, label: '4 Paws', emojis: '🐾 🐾 🐾 🐾', text: 'One, two, three, four! Four lion paws!' },
+      { count: 5, label: '5 Stars', emojis: '⭐ ⭐ ⭐ ⭐ ⭐', text: 'One, two, three, four, five! Five shiny stars!' }
+    ];
+    function renderCounting() {
+      document.getElementById('counting-grid').innerHTML = COUNTS.map(c => `
+        <button type="button" onclick="playChime('tap'); speakText('${c.text}')" class="btn-bouncy card-lift rounded-3xl bg-sky-50 border-4 border-sky-300 p-5 text-center shadow">
+          <div class="text-4xl mb-2 tracking-wide">${c.emojis}</div>
+          <div class="font-display font-bold text-2xl text-sky-900">${c.label}</div>
+        </button>
+      `).join('');
+    }
+
+    // Activity 5: Story Sequence
+    const SEQUENCE_STEPS = [
+      { id: 1, label: 'Lion sleeps under a tree', emoji: '😴🌳' },
+      { id: 2, label: 'Mouse wakes lion & lion frees him', emoji: '🐭💛' },
+      { id: 3, label: 'Lion gets caught in a net', emoji: '🦁🕸️' },
+      { id: 4, label: 'Mouse chews net & they are friends', emoji: '🦷🤝' }
+    ];
+    let nextStepExpected = 1;
+    function renderSequence() {
+      const shuffled = [SEQUENCE_STEPS[2], SEQUENCE_STEPS[0], SEQUENCE_STEPS[3], SEQUENCE_STEPS[1]];
+      document.getElementById('sequence-grid').innerHTML = shuffled.map(step => `
+        <button id="seq-btn-${step.id}" type="button" onclick="pickSequence(${step.id})" class="btn-bouncy card-lift rounded-3xl bg-orange-50 border-4 border-orange-300 p-5 text-left flex items-center gap-4 shadow">
+          <span class="text-5xl shrink-0">${step.emoji}</span>
+          <span class="font-display font-bold text-xl text-orange-950">${step.label}</span>
+        </button>
+      `).join('');
+    }
+    function pickSequence(id) {
+      const status = document.getElementById('sequence-status');
+      const btn = document.getElementById(`seq-btn-${id}`);
+      if (id < nextStepExpected) return;
+      if (id === nextStepExpected) {
+        playChime('correct');
+        btn.className = 'rounded-3xl bg-emerald-100 border-4 border-emerald-500 p-5 text-left flex items-center gap-4 shadow opacity-95';
+        nextStepExpected++;
+        if (nextStepExpected > 4) {
+          launchConfetti();
+          status.textContent = '🎉 Yay! You put the whole story in order!';
+          speakText('Yay! You put the whole story in order!');
+        } else {
+          status.textContent = `Great job! Now tap Step ${nextStepExpected}!`;
+          speakText(`Great job! Now tap step ${nextStepExpected}!`);
+        }
+      } else {
+        playChime('wrong');
+        status.textContent = `Almost! Look for Step ${nextStepExpected}!`;
+        speakText(`Almost! Look for step ${nextStepExpected}!`);
+      }
+    }
+    function resetSequence() {
+      playChime('tap');
+      nextStepExpected = 1;
+      document.getElementById('sequence-status').textContent = 'Tap what happens FIRST (Step 1)!';
+      renderSequence();
+    }
+
+    // Activity 6: Rescue the Lion (Interactive Net Cutter)
+    let knotsRemaining = new Set([1, 2, 3, 4, 5, 6]);
+    function cutKnot(id) {
+      if (!knotsRemaining.has(id)) return;
+      knotsRemaining.delete(id);
+      playChime('snip');
+
+      const knotsGroup = document.getElementById('net-knots');
+      const knotEl = knotsGroup.children[id - 1];
+      if (knotEl) knotEl.style.display = 'none';
+      const ropeEl = document.getElementById(`rope-${id}`);
+      if (ropeEl) ropeEl.style.opacity = '0.12';
+
+      const count = knotsRemaining.size;
+      document.getElementById('rescue-counter').textContent = `Knots Left: ${count}`;
+
+      if (count === 0) {
+        document.getElementById('rescue-success').classList.remove('hidden');
+        document.getElementById('rescue-instruction').textContent = 'You did it! The mouse chewed every knot!';
+        document.getElementById('rescue-lion-emoji').textContent = '🦁';
+        document.getElementById('rescue-mouse-emoji').setAttribute('x', '125');
+        playChime('correct');
+        launchConfetti();
+        speakText('Yay! The lion is free! The lion and the mouse are best friends forever!');
+      } else if (count === 3) {
+        speakText('Awesome! Three knots left!');
+      }
+    }
+
+    function resetRescueGame() {
+      playChime('tap');
+      knotsRemaining = new Set([1, 2, 3, 4, 5, 6]);
+      document.getElementById('rescue-counter').textContent = 'Knots Left: 6';
+      document.getElementById('rescue-success').classList.add('hidden');
+      document.getElementById('rescue-instruction').textContent = 'Tap all 6 glowing knots so the little mouse can chew the net and free the lion!';
+      document.getElementById('rescue-mouse-emoji').setAttribute('x', '68');
+      const knotsGroup = document.getElementById('net-knots');
+      for (let i = 0; i < knotsGroup.children.length; i++) {
+        knotsGroup.children[i].style.display = '';
+      }
+      for (let i = 1; i <= 6; i++) {
+        const ropeEl = document.getElementById(`rope-${i}`);
+        if (ropeEl) ropeEl.style.opacity = '0.9';
+      }
+    }
+
+    /* =========================================================================
+       8. INITIALIZE ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocab();
+      renderQuizQuestion();
+      renderFeelings();
+      renderRhyme();
+      renderCounting();
+      renderSequence();
+    });
+  </script>
+</body>
+</html>

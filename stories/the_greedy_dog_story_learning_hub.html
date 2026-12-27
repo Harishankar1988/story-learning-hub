@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Greedy Dog — Story Learning Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: linear-gradient(135deg, #fff9db 0%, #e7f5ff 50%, #ebfbee 100%); min-height: 100vh; color: #2b2d42; overflow-x: hidden; }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+    .bouncy { transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease; }
+    .bouncy:active { transform: scale(0.95); }
+    .card-pop { box-shadow: 0 8px 0 rgba(0,0,0,0.06), 0 12px 24px rgba(58,134,255,0.08); }
+    .tab-on { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(0,0,0,0.12); }
+    .hide { display: none !important; }
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .anim-pop { animation: popIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="pb-14">
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header & Audio Settings -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-3 space-y-4">
+    <div class="bg-white/95 rounded-3xl p-4 sm:p-5 card-pop border-4 border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <span class="text-4xl sm:text-5xl select-none" aria-hidden="true">🐶</span>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">The Greedy Dog — Story Learning Hub</h1>
+          <p class="text-sm font-bold text-sky-600">Interactive English Learning for Kids</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://www.youtube.com/watch?v=TtJL9GXPB60" target="_blank" rel="noopener"
+          class="bouncy bg-rose-500 hover:bg-rose-600 text-white font-display font-bold px-4 py-2.5 rounded-full text-sm sm:text-base shadow flex items-center gap-2">
+          <span>▶</span><span>Watch Story on YouTube</span>
+        </a>
+        <div class="bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-full font-display font-bold text-amber-800">
+          ⭐ <span id="star-count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smart Audio Settings Bar -->
+    <div class="bg-white/90 rounded-2xl p-3 sm:px-4 border-2 border-sky-200 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-slate-700">
+      <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+        <label for="voice-select" class="text-sky-700 font-display whitespace-nowrap">🔊 Voice:</label>
+        <select id="voice-select" class="bg-sky-50 border-2 border-sky-200 rounded-xl px-3 py-1.5 text-slate-800 font-bold max-w-[240px] flex-1 outline-none focus:border-sky-400">
+          <option value="">Loading voices…</option>
+        </select>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="speed-slow" onclick="setSpeed(0.72)" class="bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-600">Slow (0.72)</button>
+          <button id="speed-normal" onclick="setSpeed(0.88)" class="bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-white shadow">Normal (0.88)</button>
+        </div>
+        <button onclick="testVoice()" class="bouncy bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-1.5 rounded-xl font-display">Test Voice</button>
+        <button onclick="stopAudio()" class="bouncy bg-rose-100 hover:bg-rose-200 text-rose-600 px-3 py-1.5 rounded-xl">Stop</button>
+      </div>
+    </div>
+
+    <!-- 3 Navigation Tabs -->
+    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="Main Tabs">
+      <button id="nav-vocab" onclick="showTab('vocab')" class="bouncy tab-on bg-sky-500 text-white border-4 border-sky-300 rounded-3xl py-3.5 px-4 font-display text-lg sm:text-xl font-bold">
+        1. Vocabulary (12 Words)
+      </button>
+      <button id="nav-quiz" onclick="showTab('quiz')" class="bouncy bg-white text-slate-700 hover:bg-amber-50 border-4 border-amber-200 rounded-3xl py-3.5 px-4 font-display text-lg sm:text-xl font-bold">
+        2. Interactive Quiz (9)
+      </button>
+      <button id="nav-play" onclick="showTab('play')" class="bouncy bg-white text-slate-700 hover:bg-emerald-50 border-4 border-emerald-200 rounded-3xl py-3.5 px-4 font-display text-lg sm:text-xl font-bold">
+        3. Concepts &amp; Activities (6)
+      </button>
+    </nav>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto px-4 mt-2">
+    <!-- TAB 1: VOCABULARY -->
+    <section id="tab-vocab" class="anim-pop">
+      <div class="bg-sky-100 border-2 border-sky-200 rounded-3xl p-4 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-base sm:text-lg font-bold text-sky-900">Tap <strong>Hear It!</strong> on any card to listen cleanly (no emojis read aloud).</p>
+        <button onclick="hearAllWords()" class="bouncy bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow">▶ Hear All Words</button>
+      </div>
+      <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE QUIZ -->
+    <section id="tab-quiz" class="hide anim-pop">
+      <div class="bg-white rounded-[2rem] p-5 sm:p-8 card-pop border-4 border-amber-200 max-w-3xl mx-auto">
+        <div class="flex items-center justify-between mb-2">
+          <span id="quiz-counter" class="font-display font-bold text-lg text-amber-600">Question 1 of 9</span>
+          <span id="quiz-score" class="bg-emerald-100 text-emerald-700 border-2 border-emerald-300 px-3 py-1 rounded-full font-bold text-sm">⭐ 0 / 9</span>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden mb-5">
+          <div id="quiz-bar" class="h-full bg-amber-400 transition-all duration-300" style="width:11%"></div>
+        </div>
+
+        <div id="quiz-body">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-5 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <h2 id="quiz-q" class="text-2xl sm:text-3xl font-bold text-slate-800 text-center sm:text-left"></h2>
+            <button onclick="readQuestion()" class="bouncy shrink-0 bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow">🔊 Read Question</button>
+          </div>
+          <div id="quiz-opts" class="grid grid-cols-1 gap-3.5 mb-5"></div>
+          <div id="quiz-fb" class="hide rounded-2xl p-4 text-center font-display text-xl font-bold mb-5"></div>
+          <div class="flex justify-between pt-3 border-t-2 border-slate-100">
+            <button id="q-prev" onclick="moveQ(-1)" class="bouncy bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold px-5 py-2.5 rounded-2xl disabled:opacity-40">← Back</button>
+            <button id="q-next" onclick="moveQ(1)" class="bouncy bg-amber-500 hover:bg-amber-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl shadow">Next →</button>
+          </div>
+        </div>
+
+        <div id="quiz-done" class="hide text-center py-8 anim-pop">
+          <div class="text-7xl mb-3">🏆</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-emerald-600 mb-2">Hooray! You Did It!</h2>
+          <p id="quiz-final" class="text-xl font-bold text-slate-700 mb-6"></p>
+          <button onclick="restartQuiz()" class="bouncy bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-8 py-3.5 rounded-3xl text-xl shadow">↻ Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONCEPTS & ACTIVITIES -->
+    <section id="tab-play" class="hide anim-pop space-y-6">
+      <!-- 1. Mirror & Reflection Toggle -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-sky-200 text-center">
+        <h2 class="text-2xl font-bold text-sky-700 mb-1">1. Mirror &amp; Reflection Toggle</h2>
+        <p class="font-bold text-slate-600 mb-4">Tap the button to see the dog and bone reflected in the water!</p>
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 max-w-md mx-auto flex flex-col items-center">
+          <div class="text-5xl select-none">🐶🦴</div>
+          <div class="w-44 h-2 bg-sky-400 rounded-full my-2"></div>
+          <div id="ref-bottom" class="text-5xl select-none transform scale-y-[-1] opacity-15 transition-all duration-300">🐶🦴</div>
+          <p id="ref-caption" class="font-display font-bold text-sky-800 mt-3">Calm water waiting...</p>
+          <button onclick="toggleReflection()" class="bouncy mt-3 bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-2.5 rounded-2xl shadow">Show Reflection!</button>
+        </div>
+      </div>
+
+      <!-- 2. Feelings Match -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-amber-200">
+        <h2 class="text-2xl font-bold text-amber-700 text-center sm:text-left mb-1">2. Feelings Match</h2>
+        <p class="font-bold text-slate-600 text-center sm:text-left mb-4">Tap a face to hear what it means!</p>
+        <div id="feelings-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <p id="feeling-msg" class="text-center font-display font-bold text-xl text-amber-700 mt-3 min-h-[1.75rem]"></p>
+      </div>
+
+      <!-- 3. Big vs. Bigger & Opposites -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-emerald-200">
+        <h2 class="text-2xl font-bold text-emerald-700 text-center sm:text-left mb-1">3. Big vs. Bigger &amp; Opposites</h2>
+        <p class="font-bold text-slate-600 text-center sm:text-left mb-4">Tap any pair to hear both words!</p>
+        <div id="opposites-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- 4. Rhyming Words -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-violet-200">
+        <h2 class="text-2xl font-bold text-violet-700 text-center sm:text-left mb-1">4. Rhyming Words</h2>
+        <p class="font-bold text-slate-600 text-center sm:text-left mb-4">Tap a card to hear words that sound alike!</p>
+        <div id="rhymes-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- 5. Counting Splash -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-cyan-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-2xl font-bold text-cyan-700">5. Counting Splash (1 to 5)</h2>
+            <p class="font-bold text-slate-600">Tap each splash to count aloud!</p>
+          </div>
+          <button onclick="resetSplash()" class="bouncy bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm">Reset</button>
+        </div>
+        <div id="splash-grid" class="grid grid-cols-5 gap-2.5 sm:gap-4"></div>
+        <p id="splash-msg" class="text-center font-display font-bold text-2xl text-cyan-700 mt-3 min-h-[2rem]"></p>
+      </div>
+
+      <!-- 6. Story Sequence -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 card-pop border-4 border-rose-200">
+        <h2 class="text-2xl font-bold text-rose-600 text-center sm:text-left mb-1">6. Story Sequence (4 Steps)</h2>
+        <p class="font-bold text-slate-600 text-center sm:text-left mb-4">Tap Step 1 to Step 4 in order to hear the story!</p>
+        <div id="seq-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---- DATA ----
+    const VOCAB = [
+      ["Dog", "dog", "🐶", "The dog found a big bone.", "bg-amber-50 border-amber-300"],
+      ["Bone", "bohn", "🦴", "He carried the bone in his mouth.", "bg-orange-50 border-orange-300"],
+      ["Bridge", "brij", "🌉", "He walked across a wooden bridge.", "bg-sky-50 border-sky-300"],
+      ["River", "riv-er", "🌊", "The river flowed under the bridge.", "bg-cyan-50 border-cyan-300"],
+      ["Water", "wah-ter", "💧", "The water was shiny and clear.", "bg-blue-50 border-blue-300"],
+      ["Shadow", "shad-oh", "👤", "He saw a shadow in the stream.", "bg-slate-100 border-slate-300"],
+      ["Reflection", "re-flec-tion", "🪞", "He saw his reflection in the water.", "bg-violet-50 border-violet-300"],
+      ["Greedy", "gree-dee", "🤑", "The greedy dog wanted two bones.", "bg-rose-50 border-rose-300"],
+      ["Hungry", "hun-gree", "😋", "The hungry dog looked for food.", "bg-yellow-50 border-yellow-300"],
+      ["Bark", "bark", "🗣️", "He opened his mouth to bark!", "bg-emerald-50 border-emerald-300"],
+      ["Splash", "splash", "💦", "The bone went splash in the river.", "bg-teal-50 border-teal-300"],
+      ["Share", "shair", "🤝", "It is kind to share with friends.", "bg-lime-50 border-lime-300"]
+    ];
+
+    const QUIZ = [
+      { q: "What did the dog carry in his mouth?", o: ["🦴 A bone", "🍎 An apple", "⚽ A ball"], a: 0 },
+      { q: "What did the dog walk across?", o: ["🌉 A bridge", "🚗 A car", "☁️ A cloud"], a: 0 },
+      { q: "What was under the bridge?", o: ["🌊 A river", "🏜️ A desert", "🛏️ A bed"], a: 0 },
+      { q: "What did the dog see in the water?", o: ["🪞 His reflection", "🐟 A whale", "🐱 A kitten"], a: 0 },
+      { q: "What did the greedy dog think he saw?", o: ["🐶 Another dog with a bone", "🐸 A green frog", "🦆 A duck"], a: 0 },
+      { q: "What did the dog do to get the other bone?", o: ["🗣️ He barked", "😴 He slept", "💃 He danced"], a: 0 },
+      { q: "Where did the real bone fall?", o: ["💦 Into the water", "🌳 Up in a tree", "🏠 On his rug"], a: 0 },
+      { q: "Which word means wanting too much?", o: ["🤑 Greedy", "💛 Kind", "😊 Happy"], a: 0 },
+      { q: "How did the dog feel at the end?", o: ["😢 Sad", "🤩 Excited", "🤪 Silly"], a: 0 }
+    ];
+
+    const FEELINGS = [
+      ["Happy", "😄", "Feeling glad and smiling.", "bg-emerald-50 border-emerald-200"],
+      ["Hungry", "😋", "Wanting yummy food to eat.", "bg-amber-50 border-amber-200"],
+      ["Greedy", "🤑", "Wanting more than you need.", "bg-orange-50 border-orange-200"],
+      ["Sad", "😢", "Feeling unhappy about losing the bone.", "bg-sky-50 border-sky-200"]
+    ];
+
+    const OPPOSITES = [
+      ["Big", "🐘", "Small", "🐜", "Big and small!"],
+      ["Happy", "😄", "Sad", "😢", "Happy and sad!"],
+      ["Wet", "💦", "Dry", "☀️", "Wet and dry!"]
+    ];
+
+    const RHYMES = [
+      ["Dog – Log – Frog", "🐶 🪵 🐸", "Dog, log, frog!"],
+      ["Bone – Cone – Stone", "🦴 🍦 🪨", "Bone, cone, stone!"],
+      ["Wet – Pet – Net", "💦 🐱 🥅", "Wet, pet, net!"]
+    ];
+
+    const SEQUENCE = [
+      ["1. Found a bone", "🦴", "Step one. The dog found a big bone."],
+      ["2. Walked on bridge", "🌉", "Step two. He walked on a bridge over the river."],
+      ["3. Saw reflection & barked", "🪞", "Step three. He saw his reflection and barked."],
+      ["4. Dropped the bone", "💦", "Step four. He dropped his bone splash into the water."]
+    ];
+
+    // ---- STATE ----
+    let stars = 0, qIdx = 0, qScore = 0, speechRate = 0.88, selectedVoice = null, allTimer = null, refOn = false;
+    const solved = new Set();
+    let splashed = [false, false, false, false, false];
+    const BAD_VOICES = /Fred|Zarvox|Bubbles|Albert|Bad News|Bells|Boing|Deranged|Good News|Hysterical|Junior|Organ|Pipe Organ|Trinoids|Whisper|Wobble/i;
+
+    // ---- AUDIO HELPERS ----
+    function sanitizeForSpeech(text) {
+      return String(text || "")
+        .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function loadVoices() {
+      const sel = document.getElementById("voice-select");
+      if (!("speechSynthesis" in window)) { sel.innerHTML = `<option>Speech not supported</option>`; return; }
+      const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !BAD_VOICES.test(v.name));
+      voices.sort((a, b) => {
+        const score = v => (/natural|enhanced|premium|samantha|karen|moira|daniel|google us|google uk|serena|tessa/i.test(v.name) ? 2 : 0) + (v.lang === "en-US" ? 1 : 0);
+        return score(b) - score(a);
+      });
+      if (!voices.length) { sel.innerHTML = `<option value="">Default English</option>`; return; }
+      sel.innerHTML = voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join("");
+      selectedVoice = voices[0];
+      sel.onchange = () => { selectedVoice = voices[sel.value] || voices[0]; };
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setSpeed(r) {
+      speechRate = r;
+      document.getElementById("speed-slow").className = r === 0.72 ? "bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-white shadow" : "bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-600";
+      document.getElementById("speed-normal").className = r === 0.88 ? "bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-white shadow" : "bouncy px-3 py-1 rounded-lg text-xs sm:text-sm font-bold text-slate-600";
+      playChime("tap");
+    }
+
+    function speak(text) {
+      const clean = sanitizeForSpeech(text);
+      if (!clean || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        if (selectedVoice) u.voice = selectedVoice;
+        u.lang = selectedVoice ? selectedVoice.lang : "en-US";
+        u.rate = speechRate;
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopAudio() {
+      if (allTimer) { clearTimeout(allTimer); allTimer = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function testVoice() {
+      playChime("tap");
+      speak("Hello! Let us learn new words from The Greedy Dog!");
+    }
+
+    function playChime(type = "tap") {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC(), now = ctx.currentTime;
+        const notes = type === "correct" ? [523.25, 659.25, 783.99] : type === "wrong" ? [310, 250] : [587.33];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          g.gain.setValueAtTime(0.0001, now + i * 0.09);
+          g.gain.linearRampToValueAtTime(type === "tap" ? 0.08 : 0.14, now + i * 0.09 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.32);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.34);
+        });
+      } catch (e) {}
+    }
+
+    function addStar() {
+      stars++;
+      document.getElementById("star-count").textContent = stars;
+    }
+
+    function confetti() {
+      const c = document.getElementById("confetti-canvas"), ctx = c.getContext("2d");
+      c.width = innerWidth; c.height = innerHeight;
+      const cols = ["#ffbe0b", "#fb5607", "#ff006e", "#3a86ff", "#2ec4b6"];
+      const pts = Array.from({ length: 55 }, () => ({ x: Math.random() * c.width, y: -20, s: 6 + Math.random() * 6, v: 3 + Math.random() * 3, col: cols[Math.floor(Math.random() * cols.length)] }));
+      let f = 0;
+      (function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pts.forEach(p => { ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); p.y += p.v; });
+        if (++f < 90) requestAnimationFrame(loop); else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    // ---- TABS ----
+    function showTab(id) {
+      stopAudio(); playChime("tap");
+      ["vocab", "quiz", "play"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hide", t !== id);
+        const b = document.getElementById(`nav-${t}`);
+        if (t === id) {
+          const bg = t === "vocab" ? "bg-sky-500 border-sky-300" : t === "quiz" ? "bg-amber-500 border-amber-300" : "bg-emerald-500 border-emerald-300";
+          b.className = `bouncy tab-on ${bg} text-white border-4 rounded-3xl py-3.5 px-4 font-display text-lg sm:text-xl font-bold`;
+        } else {
+          const ring = t === "vocab" ? "border-sky-200 hover:bg-sky-50" : t === "quiz" ? "border-amber-200 hover:bg-amber-50" : "border-emerald-200 hover:bg-emerald-50";
+          b.className = `bouncy bg-white text-slate-700 ${ring} border-4 rounded-3xl py-3.5 px-4 font-display text-lg sm:text-xl font-bold`;
+        }
+      });
+    }
+
+    // ---- TAB 1: VOCABULARY ----
+    function renderVocab() {
+      document.getElementById("vocab-grid").innerHTML = VOCAB.map(([w, ph, em, sent, cls], i) => `
+        <div class="${cls} border-4 rounded-3xl p-4 flex flex-col items-center text-center card-pop">
+          <div class="text-6xl mb-1 select-none" aria-hidden="true">${em}</div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">${w}</h3>
+          <span class="text-xs font-extrabold text-slate-500 bg-white/80 px-2.5 py-0.5 rounded-full my-1">(${ph})</span>
+          <p class="text-sm font-bold text-slate-600 mb-3">"${sent}"</p>
+          <button onclick="speakVocab(${i})" class="bouncy mt-auto w-full bg-slate-800 hover:bg-slate-700 text-white font-display font-bold py-2.5 rounded-2xl">🔊 Hear It!</button>
+        </div>
+      `).join("");
+    }
+    function speakVocab(i) { playChime("tap"); speak(`${VOCAB[i][0]}. ${VOCAB[i][3]}`); }
+    function hearAllWords() {
+      stopAudio(); let i = 0;
+      const step = () => {
+        if (i >= VOCAB.length) return;
+        speak(`${VOCAB[i][0]}. ${VOCAB[i][3]}`);
+        i++; allTimer = setTimeout(step, 3300);
+      };
+      step();
+    }
+
+    // ---- TAB 2: QUIZ ----
+    function renderQuiz() {
+      const done = qIdx >= QUIZ.length;
+      document.getElementById("quiz-body").classList.toggle("hide", done);
+      document.getElementById("quiz-done").classList.toggle("hide", !done);
+      if (done) {
+        document.getElementById("quiz-final").textContent = `You got ${qScore} out of ${QUIZ.length} right!`;
+        playChime("correct"); confetti(); speak("Hooray! You finished the quiz!");
+        return;
+      }
+      const item = QUIZ[qIdx];
+      document.getElementById("quiz-counter").textContent = `Question ${qIdx + 1} of ${QUIZ.length}`;
+      document.getElementById("quiz-score").textContent = `⭐ ${qScore} / ${QUIZ.length}`;
+      document.getElementById("quiz-bar").style.width = `${((qIdx + 1) / QUIZ.length) * 100}%`;
+      document.getElementById("quiz-q").textContent = item.q;
+      document.getElementById("quiz-fb").classList.add("hide");
+      const styles = ["bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900", "bg-violet-50 hover:bg-violet-100 border-violet-300 text-violet-900", "bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-900"];
+      document.getElementById("quiz-opts").innerHTML = item.o.map((opt, idx) => `
+        <button onclick="checkQ(${idx}, this)" class="bouncy ${styles[idx]} border-4 rounded-2xl p-4 text-left font-display text-xl sm:text-2xl font-bold">${opt}</button>
+      `).join("");
+      document.getElementById("q-prev").disabled = qIdx === 0;
+      document.getElementById("q-next").textContent = qIdx === QUIZ.length - 1 ? "Finish ★" : "Next →";
+    }
+    function readQuestion() {
+      const it = QUIZ[qIdx];
+      speak(`${it.q} Is it ${it.o.map(sanitizeForSpeech).join(", or ")}?`);
+    }
+    function checkQ(idx, el) {
+      const fb = document.getElementById("quiz-fb");
+      fb.classList.remove("hide");
+      if (idx === QUIZ[qIdx].a) {
+        el.className = "bouncy bg-emerald-500 text-white border-4 border-emerald-300 rounded-2xl p-4 text-left font-display text-xl sm:text-2xl font-bold";
+        fb.className = "rounded-2xl p-4 text-center font-display text-xl font-bold mb-5 bg-emerald-100 text-emerald-700 border-2 border-emerald-300 anim-pop";
+        fb.textContent = "Yay! You got it right!";
+        playChime("correct"); confetti(); speak("Yay! That is right!");
+        if (!solved.has(qIdx)) { solved.add(qIdx); qScore++; addStar(); document.getElementById("quiz-score").textContent = `⭐ ${qScore} / ${QUIZ.length}`; }
+      } else {
+        fb.className = "rounded-2xl p-4 text-center font-display text-xl font-bold mb-5 bg-amber-100 text-amber-800 border-2 border-amber-300 anim-pop";
+        fb.textContent = "Good try! Tap another answer!";
+        playChime("wrong"); speak("Good try! Try again!");
+      }
+    }
+    function moveQ(d) { playChime("tap"); qIdx = Math.max(0, qIdx + d); renderQuiz(); }
+    function restartQuiz() { qIdx = 0; qScore = 0; solved.clear(); renderQuiz(); }
+
+    // ---- TAB 3: ACTIVITIES ----
+    function toggleReflection() {
+      refOn = !refOn; playChime(refOn ? "correct" : "tap");
+      document.getElementById("ref-bottom").className = `text-5xl select-none transform scale-y-[-1] transition-all duration-300 ${refOn ? "opacity-100" : "opacity-15"}`;
+      document.getElementById("ref-caption").textContent = refOn ? "That is his reflection in the water!" : "Calm water waiting...";
+      speak(refOn ? "Look! That is the dog's reflection in the water!" : "Calm water waiting.");
+      if (refOn) addStar();
+    }
+
+    function renderActivities() {
+      document.getElementById("feelings-grid").innerHTML = FEELINGS.map(([n, e, m, c]) => `
+        <button onclick="tapFeeling('${n}', '${m}')" class="bouncy ${c} border-4 rounded-3xl p-4 flex flex-col items-center gap-1.5">
+          <span class="text-5xl">${e}</span><span class="font-display font-bold text-xl">${n}</span>
+        </button>`).join("");
+      document.getElementById("opposites-grid").innerHTML = OPPOSITES.map(([a, ea, b, eb, sp]) => `
+        <button onclick="playChime('tap'); speak('${sp}')" class="bouncy bg-emerald-50 border-4 border-emerald-200 rounded-3xl p-4 flex flex-col items-center gap-2">
+          <div class="text-4xl flex gap-3"><span>${ea}</span><span>${eb}</span></div>
+          <span class="font-display font-bold text-xl text-emerald-900">${a} vs. ${b}</span>
+        </button>`).join("");
+      document.getElementById("rhymes-grid").innerHTML = RHYMES.map(([t, e, sp]) => `
+        <button onclick="playChime('tap'); speak('${sp} They rhyme!')" class="bouncy bg-violet-50 border-4 border-violet-200 rounded-3xl p-4 flex flex-col items-center gap-2">
+          <div class="text-3xl">${e}</div>
+          <span class="font-display font-bold text-xl text-violet-900">${t}</span>
+        </button>`).join("");
+      document.getElementById("seq-grid").innerHTML = SEQUENCE.map(([t, e, sp]) => `
+        <button onclick="playChime('tap'); speak('${sp}')" class="bouncy bg-rose-50 border-4 border-rose-200 rounded-3xl p-4 flex flex-col items-center text-center gap-2">
+          <span class="text-5xl">${e}</span>
+          <span class="font-display font-bold text-lg text-rose-800">${t}</span>
+        </button>`).join("");
+      renderSplash();
+    }
+
+    function tapFeeling(name, msg) {
+      playChime("tap");
+      document.getElementById("feeling-msg").textContent = `${name}: ${msg}`;
+      speak(`${name}. ${msg}`);
+    }
+
+    function renderSplash() {
+      document.getElementById("splash-grid").innerHTML = splashed.map((on, i) => `
+        <button onclick="tapSplash(${i})" class="bouncy border-4 rounded-2xl py-4 flex flex-col items-center gap-1 ${on ? "bg-cyan-500 border-cyan-300 text-white" : "bg-cyan-50 border-cyan-200 text-cyan-800"}">
+          <span class="text-3xl sm:text-4xl">${on ? "💦" : "💧"}</span>
+          <span class="font-display font-bold text-lg">${i + 1}</span>
+        </button>`).join("");
+    }
+    function tapSplash(i) {
+      if (!splashed[i]) { splashed[i] = true; addStar(); }
+      const n = splashed.filter(Boolean).length;
+      playChime(n === 5 ? "correct" : "tap");
+      renderSplash();
+      document.getElementById("splash-msg").textContent = n === 5 ? "5 splashes! Great counting!" : `Splash! ${i + 1}`;
+      speak(n === 5 ? "Five splashes! Great counting!" : `${i + 1}`);
+      if (n === 5) confetti();
+    }
+    function resetSplash() { splashed = [false, false, false, false, false]; document.getElementById("splash-msg").textContent = ""; renderSplash(); }
+
+    // Init
+    renderVocab(); renderQuiz(); renderActivities();
+  </script>
+</body>
+</html>

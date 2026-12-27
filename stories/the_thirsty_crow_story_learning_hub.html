@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Thirsty Crow — Story Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fff9ec;
+      --cream-card: #ffffff;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --sun: #facc15;
+      --sun-dark: #ca8a04;
+      --orange: #fb923c;
+      --orange-dark: #ea580c;
+      --green: #4ade80;
+      --green-dark: #16a34a;
+      --purple: #a78bfa;
+      --purple-dark: #7c3aed;
+      --ink: #1e293b;
+      --muted: #475569;
+      --radius: 24px;
+      --shadow: 0 6px 0 rgba(30, 41, 59, 0.12), 0 10px 20px rgba(30, 41, 59, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', 'Nunito', 'Comic Sans MS', ui-rounded, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, #fef08a 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, #bae6fd 0%, transparent 30%),
+        var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 55%, #7dd3fc 100%);
+      border-radius: 32px;
+      padding: 24px 20px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 0 var(--sky-dark), 0 16px 32px rgba(2, 132, 199, 0.25);
+      border: 4px solid #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      line-height: 1.1;
+      text-shadow: 0 4px 0 rgba(2, 132, 199, 0.55);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-mascot {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.15));
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-moral {
+      display: inline-block;
+      margin: 12px auto 16px;
+      background: #fef08a;
+      color: #713f12;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 700;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 #eab308;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      box-shadow: 0 5px 0 #b91c1c, 0 8px 18px rgba(185, 28, 28, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .yt-btn:hover { transform: translateY(-2px); }
+    .yt-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b91c1c; }
+
+    /* Audio Settings Bar */
+    .audio-bar {
+      margin-top: 18px;
+      background: #fff;
+      border-radius: 26px;
+      padding: 14px 18px;
+      border: 4px solid #fde047;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+    }
+
+    .audio-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .audio-label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .voice-select {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 16px;
+      border: 3px solid #bae6fd;
+      background: #f0f9ff;
+      color: var(--ink);
+      max-width: 240px;
+      min-width: 170px;
+      cursor: pointer;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 4px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .pill-toggle button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-toggle button.active {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--orange-dark);
+    }
+
+    /* Big buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      min-height: 48px;
+      color: #fff;
+      user-select: none;
+    }
+    .btn:active { transform: translateY(3px); }
+    .btn-blue { background: var(--sky); box-shadow: 0 5px 0 var(--sky-dark); }
+    .btn-blue:active { box-shadow: 0 2px 0 var(--sky-dark); }
+    .btn-green { background: var(--green); color: #052e16; box-shadow: 0 5px 0 var(--green-dark); }
+    .btn-green:active { box-shadow: 0 2px 0 var(--green-dark); }
+    .btn-orange { background: var(--orange); box-shadow: 0 5px 0 var(--orange-dark); }
+    .btn-orange:active { box-shadow: 0 2px 0 var(--orange-dark); }
+    .btn-sun { background: var(--sun); color: #422006; box-shadow: 0 5px 0 var(--sun-dark); }
+    .btn-sun:active { box-shadow: 0 2px 0 var(--sun-dark); }
+    .btn-purple { background: var(--purple); box-shadow: 0 5px 0 var(--purple-dark); }
+    .btn-purple:active { box-shadow: 0 2px 0 var(--purple-dark); }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0 18px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 700;
+      padding: 16px 12px;
+      border-radius: 24px;
+      border: 4px solid #fff;
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      min-height: 64px;
+    }
+
+    .tab-btn.active[data-tab="vocab"] {
+      background: #fef08a;
+      color: #713f12;
+      box-shadow: 0 6px 0 #eab308;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active[data-tab="quiz"] {
+      background: #fed7aa;
+      color: #7c2d12;
+      box-shadow: 0 6px 0 #ea580c;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active[data-tab="activities"] {
+      background: #bbf7d0;
+      color: #14532d;
+      box-shadow: 0 6px 0 #16a34a;
+      transform: translateY(-2px);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header Bar */
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fff;
+      padding: 14px 20px;
+      border-radius: 24px;
+      border: 3px solid #e2e8f0;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-bar h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      color: var(--ink);
+    }
+
+    /* Vocabulary Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+    .vocab-card:hover { transform: translateY(-3px); }
+    .vocab-card.speaking {
+      outline: 5px solid var(--orange);
+      transform: scale(1.03);
+    }
+
+    .vocab-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .vocab-word {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .vocab-phonetic {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      background: #e0f2fe;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .vocab-sentence {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.35;
+      min-height: 44px;
+      margin: 4px 0 8px;
+    }
+
+    /* Pastel card borders */
+    .c-yellow { background: #fefce8; border-color: #fde047; }
+    .c-blue   { background: #f0f9ff; border-color: #7dd3fc; }
+    .c-orange { background: #fff7ed; border-color: #fdba74; }
+    .c-green  { background: #f0fdf4; border-color: #86efac; }
+    .c-purple { background: #f5f3ff; border-color: #c4b5fd; }
+
+    /* Quiz */
+    .star-tracker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef08a;
+      color: #713f12;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: 3px solid #facc15;
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .jump-btn {
+      font-family: inherit;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: all 0.12s ease;
+    }
+    .jump-btn.current {
+      background: var(--orange);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 4px 0 var(--orange-dark);
+      transform: scale(1.08);
+    }
+    .jump-btn.done {
+      background: var(--green);
+      color: #052e16;
+      border-color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: 32px;
+      padding: 26px 22px;
+      border: 5px solid #fdba74;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .quiz-scene {
+      font-size: 3.6rem;
+      background: #fff7ed;
+      border-radius: 24px;
+      padding: 16px;
+      display: inline-block;
+      min-width: 180px;
+      border: 3px dashed #fdba74;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+      margin: 8px 0 18px;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      background: #f8fafc;
+      border: 4px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 20px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover { background: #f0f9ff; border-color: #7dd3fc; transform: translateY(-2px); }
+    .opt-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #cbd5e1; }
+    .opt-btn .opt-emoji { font-size: 2.9rem; }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: var(--green-dark);
+      color: #14532d;
+      box-shadow: 0 5px 0 var(--green-dark);
+    }
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+      box-shadow: 0 5px 0 #dc2626;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-box {
+      min-height: 48px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 10px 0 14px;
+      padding: 8px 16px;
+      border-radius: 18px;
+    }
+    .feedback-ok { background: #dcfce7; color: #166534; }
+    .feedback-try { background: #fef9c3; color: #854d0e; }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* Activities */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .act-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 20px;
+      border: 4px solid #e2e8f0;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .act-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+    .act-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .act-full { grid-column: 1 / -1; }
+
+    /* Pitcher Simulator */
+    .pitcher-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      width: 100%;
+    }
+    .pitcher-stage {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%);
+      border-radius: 24px;
+      padding: 16px 24px;
+      border: 3px solid #7dd3fc;
+      min-width: 240px;
+    }
+    .pitcher-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 300px;
+    }
+    .pitcher-status {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      background: #e0f2fe;
+      padding: 10px 16px;
+      border-radius: 18px;
+      width: 100%;
+    }
+
+    /* Opposites Match */
+    .match-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-btn {
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 12px 10px;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: all 0.12s ease;
+    }
+    .match-btn.selected {
+      background: #fef08a;
+      border-color: #eab308;
+      box-shadow: 0 4px 0 #eab308;
+    }
+    .match-btn.matched {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #14532d;
+      box-shadow: 0 4px 0 #16a34a;
+      cursor: default;
+    }
+
+    /* Feelings & Rhyme & Sequence rows */
+    .feel-row, .rhyme-row {
+      width: 100%;
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .feel-prompt, .rhyme-prompt {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .mini-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mini-btn {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .mini-btn.ok {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .mini-btn.bad {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    /* Counting Pebbles */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .pebble-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: linear-gradient(145deg, #94a3b8, #475569);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #334155;
+      transition: all 0.15s ease;
+    }
+    .pebble-btn.counted {
+      background: linear-gradient(145deg, #4ade80, #16a34a);
+      box-shadow: 0 6px 0 #15803d;
+      transform: scale(1.08);
+    }
+
+    /* Story Sequence */
+    .seq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+    .seq-btn {
+      font-family: inherit;
+      background: #f8fafc;
+      border: 4px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 14px 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      position: relative;
+    }
+    .seq-btn .seq-emoji { font-size: 2.3rem; }
+    .seq-btn.ordered {
+      background: #dcfce7;
+      border-color: #16a34a;
+      box-shadow: 0 5px 0 #16a34a;
+    }
+    .seq-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: 1fr; }
+      .audio-bar { flex-direction: column; align-items: stretch; }
+      .audio-group { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-wrap">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-mascot" aria-hidden="true">🐦‍⬛</span>
+        <h1>The Thirsty Crow</h1>
+        <span class="hero-mascot" aria-hidden="true">🏺</span>
+      </div>
+      <div class="hero-moral">Moral: Where there is a will, there is a way!</div>
+      <div>
+        <a class="yt-btn" href="https://www.youtube.com/watch?v=uwzViw-T0-A" target="_blank" rel="noopener noreferrer">
+          <span>▶️</span> Watch Story on YouTube
+        </a>
+      </div>
+    </header>
+
+    <!-- Smart Expressive Audio Settings Bar -->
+    <section class="audio-bar" aria-label="Voice Settings">
+      <div class="audio-group">
+        <span class="audio-label">🗣️ Voice:</span>
+        <select id="voice-select" class="voice-select" aria-label="Choose voice">
+          <option>Loading voices...</option>
+        </select>
+      </div>
+
+      <div class="audio-group">
+        <span class="audio-label">⏱️ Speed:</span>
+        <div class="pill-toggle" role="group" aria-label="Speech Speed">
+          <button type="button" data-speed="0.76">Slow</button>
+          <button type="button" data-speed="0.94" class="active">Normal</button>
+        </div>
+      </div>
+
+      <div class="audio-group">
+        <span class="audio-label">✨ Expression:</span>
+        <div class="pill-toggle" role="group" aria-label="Speech Expression">
+          <button type="button" data-expr="calm">Calm</button>
+          <button type="button" data-expr="excited" class="active">Excited</button>
+        </div>
+      </div>
+
+      <button type="button" id="test-voice-btn" class="btn btn-blue">🔊 Test Voice</button>
+    </section>
+
+    <!-- Three Big Kid-Friendly Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="vocab" role="tab">📚 Vocabulary (12)</button>
+      <button type="button" class="tab-btn" data-tab="quiz" role="tab">❓ Fun Quiz (9)</button>
+      <button type="button" class="tab-btn" data-tab="activities" role="tab">🎮 Games &amp; Activities</button>
+    </nav>
+
+    <!-- TAB 1: VOCABULARY -->
+    <main id="panel-vocab" class="tab-panel active">
+      <div class="section-bar">
+        <h2>📚 Story Words (12 Words)</h2>
+        <button type="button" id="hear-all-btn" class="btn btn-orange">🔊 Hear All Words</button>
+      </div>
+      <div id="vocab-grid" class="vocab-grid"></div>
+    </main>
+
+    <!-- TAB 2: INTERACTIVE QUIZ -->
+    <main id="panel-quiz" class="tab-panel">
+      <div class="section-bar">
+        <h2>❓ Interactive Story Quiz</h2>
+        <div id="star-tracker" class="star-tracker">⭐ 0 / 9 Stars</div>
+      </div>
+
+      <div id="jump-bar" class="jump-bar"></div>
+
+      <div class="quiz-card">
+        <div id="quiz-scene" class="quiz-scene">🐦‍⬛❓</div>
+        <h3 id="quiz-question" class="quiz-q">Loading question...</h3>
+        <button type="button" id="quiz-hear-btn" class="btn btn-blue">🔊 Read Question</button>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback-box"></div>
+        <div class="quiz-nav">
+          <button type="button" id="prev-q-btn" class="btn btn-sun">⬅️ Previous</button>
+          <button type="button" id="next-q-btn" class="btn btn-green">Next ➡️</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: CONCEPTS & ACTIVITIES -->
+    <main id="panel-activities" class="tab-panel">
+      <div class="activities-grid">
+        <!-- Activity 1: Drop the Pebbles Pitcher Simulator -->
+        <section class="act-card act-full" style="border-color:#7dd3fc;">
+          <h3>🏺 Activity 1: Drop the Pebbles!</h3>
+          <p class="act-sub">Help the thirsty crow! Tap the button to drop pebbles one by one and make the water rise.</p>
+          <div class="pitcher-layout">
+            <div class="pitcher-stage">
+              <svg id="pitcher-svg" viewBox="0 0 240 260" width="220" height="240" aria-label="Pitcher simulator">
+                <defs>
+                  <clipPath id="pitcher-clip">
+                    <path d="M84,78 L156,78 L150,104 C188,124 198,176 178,224 C166,244 74,244 62,224 C42,176 52,124 90,104 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Crow emoji sits above -->
+                <text id="svg-crow" x="120" y="54" text-anchor="middle" font-size="48">🐦‍⬛</text>
+                <!-- Falling pebble -->
+                <circle id="falling-pebble" cx="120" cy="70" r="9" fill="#64748b" opacity="0" />
+                <!-- Pitcher body background -->
+                <path d="M84,78 L156,78 L150,104 C188,124 198,176 178,224 C166,244 74,244 62,224 C42,176 52,124 90,104 Z"
+                      fill="#fef3c7" stroke="#b45309" stroke-width="6" />
+                <!-- Clipped Water & Pebbles -->
+                <g clip-path="url(#pitcher-clip)">
+                  <rect id="water-rect" x="30" y="200" width="180" height="160" fill="#38bdf8" style="transition: y 0.55s ease;" />
+                  <ellipse id="water-wave" cx="120" cy="200" rx="75" ry="7" fill="#7dd3fc" style="transition: cy 0.55s ease;" />
+                  <g id="pebbles-layer"></g>
+                </g>
+                <!-- Pitcher outline on top -->
+                <path d="M84,78 L156,78 L150,104 C188,124 198,176 178,224 C166,244 74,244 62,224 C42,176 52,124 90,104 Z"
+                      fill="none" stroke="#92400e" stroke-width="6" />
+                <!-- Rim -->
+                <ellipse cx="120" cy="78" rx="40" ry="10" fill="#d97706" stroke="#92400e" stroke-width="5" />
+                <ellipse cx="120" cy="78" rx="30" ry="6" fill="#78350f" />
+              </svg>
+            </div>
+            <div class="pitcher-controls">
+              <div id="pitcher-status" class="pitcher-status">Water is too low! Pebbles: 0 / 6</div>
+              <button type="button" id="drop-pebble-btn" class="btn btn-blue" style="width:100%; font-size:1.25rem; padding:16px;">🪨 Drop a Pebble!</button>
+              <button type="button" id="reset-pitcher-btn" class="btn btn-sun" style="width:100%;">🔄 Reset Pitcher</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activity 2: Opposites Match -->
+        <section class="act-card" style="border-color:#fde047;">
+          <h3>↔️ Activity 2: Opposites Match</h3>
+          <p class="act-sub">Tap a word on the left, then its opposite on the right!</p>
+          <div class="match-cols">
+            <div id="opp-left" class="match-col"></div>
+            <div id="opp-right" class="match-col"></div>
+          </div>
+          <div id="opp-msg" class="feedback-box" style="font-size:1.1rem;"></div>
+        </section>
+
+        <!-- Activity 3: Feelings Match -->
+        <section class="act-card" style="border-color:#fdba74;">
+          <h3>😊 Activity 3: Feelings Match</h3>
+          <p class="act-sub">How did the crow feel in each part of the story?</p>
+          <div id="feelings-container" style="width:100%;"></div>
+        </section>
+
+        <!-- Activity 4: Rhyming Words -->
+        <section class="act-card" style="border-color:#c4b5fd;">
+          <h3>🎵 Activity 4: Rhyming Words</h3>
+          <p class="act-sub">Tap the word that sounds the same at the end!</p>
+          <div id="rhyme-container" style="width:100%;"></div>
+        </section>
+
+        <!-- Activity 5: Count the Pebbles -->
+        <section class="act-card" style="border-color:#86efac;">
+          <h3>🔢 Activity 5: Count the Pebbles</h3>
+          <p class="act-sub">Tap each pebble in order from 1 to 5!</p>
+          <div id="count-row" class="count-row"></div>
+          <div id="count-msg" class="feedback-box" style="font-size:1.1rem;"></div>
+          <button type="button" id="reset-count-btn" class="btn btn-sun">🔄 Count Again</button>
+        </section>
+
+        <!-- Activity 6: Story Sequence -->
+        <section class="act-card act-full" style="border-color:#86efac;">
+          <h3>📖 Activity 6: Story Sequence</h3>
+          <p class="act-sub">Tap the 4 pictures in the right order from beginning to end!</p>
+          <div id="seq-grid" class="seq-grid"></div>
+          <div id="seq-msg" class="feedback-box" style="font-size:1.15rem;"></div>
+          <button type="button" id="reset-seq-btn" class="btn btn-sun">🔄 Play Again</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. DATA
+     *************************************************************************/
+    const VOCAB_WORDS = [
+      { word: "Crow",    phonetic: "kroh",      emoji: "🐦‍⬛", color: "c-blue",   sentence: "One hot summer day, a crow became very thirsty." },
+      { word: "Thirsty", phonetic: "THUR-stee", emoji: "🥵",   color: "c-orange", sentence: "The crow felt very thirsty and needed a drink." },
+      { word: "Water",   phonetic: "WAH-ter",   emoji: "💧",   color: "c-blue",   sentence: "He flew everywhere looking for cool water." },
+      { word: "Pitcher", phonetic: "PICH-er",   emoji: "🏺",   color: "c-yellow", sentence: "At last, he saw a big clay pitcher!" },
+      { word: "Pebbles", phonetic: "PEB-ulz",   emoji: "🪨",   color: "c-purple", sentence: "He found little pebbles lying on the ground." },
+      { word: "Summer",  phonetic: "SUM-er",    emoji: "☀️",   color: "c-yellow", sentence: "It was a very hot summer day." },
+      { word: "Fly",     phonetic: "fly",       emoji: "🕊️",   color: "c-green",  sentence: "The crow spread his wings to fly away." },
+      { word: "Low",     phonetic: "loh",       emoji: "⬇️",   color: "c-orange", sentence: "The water was too low to drink." },
+      { word: "High",    phonetic: "hy",        emoji: "⬆️",   color: "c-green",  sentence: "The pebbles made the water rise up high!" },
+      { word: "Drink",   phonetic: "drink",     emoji: "🥤",   color: "c-blue",   sentence: "The crow could finally drink the water." },
+      { word: "Drop",    phonetic: "drop",      emoji: "🫗",   color: "c-purple", sentence: "He dropped the pebbles one by one." },
+      { word: "Clever",  phonetic: "KLEV-er",   emoji: "🧠",   color: "c-green",  sentence: "The clever crow never gave up!" }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        scene: "🐦‍⬛ ☀️ 🏺",
+        q: "Who is the main character in our story?",
+        options: [
+          { emoji: "🐦‍⬛", label: "Crow", correct: true },
+          { emoji: "🐶", label: "Dog", correct: false },
+          { emoji: "🐸", label: "Frog", correct: false }
+        ]
+      },
+      {
+        scene: "🌡️ 🥵 🐦‍⬛",
+        q: "What kind of day was it?",
+        options: [
+          { emoji: "☀️", label: "Hot summer day", correct: true },
+          { emoji: "❄️", label: "Snowy day", correct: false },
+          { emoji: "🌧️", label: "Rainy day", correct: false }
+        ]
+      },
+      {
+        scene: "🐦‍⬛ 💭 💧",
+        q: "How did the crow feel?",
+        options: [
+          { emoji: "🥵", label: "Very thirsty", correct: true },
+          { emoji: "😴", label: "Very sleepy", correct: false },
+          { emoji: "🥶", label: "Very cold", correct: false }
+        ]
+      },
+      {
+        scene: "👀 🐦‍⬛ ✨",
+        q: "What did the crow find to drink from?",
+        options: [
+          { emoji: "🏺", label: "A pitcher", correct: true },
+          { emoji: "👟", label: "A shoe", correct: false },
+          { emoji: "🚗", label: "A car", correct: false }
+        ]
+      },
+      {
+        scene: "🏺 😕 🐦‍⬛",
+        q: "Why couldn't the crow drink at first?",
+        options: [
+          { emoji: "⬇️", label: "Water was too low", correct: true },
+          { emoji: "🧊", label: "Water was frozen", correct: false },
+          { emoji: "🥛", label: "It was milk", correct: false }
+        ]
+      },
+      {
+        scene: "💡 🐦‍⬛ 🏺",
+        q: "What did the crow drop into the pitcher?",
+        options: [
+          { emoji: "🪨", label: "Pebbles", correct: true },
+          { emoji: "🍎", label: "Apples", correct: false },
+          { emoji: "🌸", label: "Flowers", correct: false }
+        ]
+      },
+      {
+        scene: "🪨 ➡️ 🏺 💧",
+        q: "What happened to the water when he dropped pebbles?",
+        options: [
+          { emoji: "⬆️", label: "It rose up high", correct: true },
+          { emoji: "⬇️", label: "It went down", correct: false },
+          { emoji: "💨", label: "It flew away", correct: false }
+        ]
+      },
+      {
+        scene: "😊 🐦‍⬛ 💧",
+        q: "What did the crow do at the end?",
+        options: [
+          { emoji: "💧", label: "Drank water & flew away", correct: true },
+          { emoji: "🛌", label: "Went to sleep", correct: false },
+          { emoji: "🏊", label: "Went swimming", correct: false }
+        ]
+      },
+      {
+        scene: "⭐ 🧠 🏆",
+        q: "What is the moral of the story?",
+        options: [
+          { emoji: "💪", label: "Never give up!", correct: true },
+          { emoji: "😴", label: "Always sleep", correct: false },
+          { emoji: "🏃", label: "Run away", correct: false }
+        ]
+      }
+    ];
+
+    const PRAISE_PHRASES = [
+      "Yay! Great job!",
+      "Woohoo! You got it!",
+      "Super smart!"
+    ];
+
+    /*************************************************************************
+     * 2. WARM WEB AUDIO CHIMES (Sine/Triangle only, gentle fade-in/out)
+     *************************************************************************/
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.18, type = 'sine', delay = 0, peak = 0.14) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function chimeTap() { playTone(523.25, 0.14, 'sine', 0, 0.10); }
+    function chimeCorrect() {
+      playTone(523.25, 0.22, 'triangle', 0, 0.14);
+      playTone(659.25, 0.22, 'triangle', 0.11, 0.14);
+      playTone(783.99, 0.34, 'sine', 0.22, 0.16);
+    }
+    function chimeWrong() {
+      playTone(330, 0.2, 'sine', 0, 0.10);
+      playTone(293.66, 0.24, 'sine', 0.14, 0.09);
+    }
+    function chimePlop() {
+      playTone(392, 0.12, 'sine', 0, 0.12);
+      playTone(523.25, 0.16, 'sine', 0.08, 0.10);
+    }
+
+    /*************************************************************************
+     * 3. CONFETTI
+     *************************************************************************/
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRAF = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 65) {
+      const colors = ['#facc15', '#38bdf8', '#fb923c', '#4ade80', '#f472b6', '#a78bfa'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!confettiRAF) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 24);
+      if (confettiPieces.length > 0) {
+        confettiRAF = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRAF = null;
+      }
+    }
+
+    /*************************************************************************
+     * 4. SMART EXPRESSIVE SPEECH SYNTHESIS
+     *************************************************************************/
+    const NOVELTY_VOICES = [
+      'Fred', 'Zarvox', 'Bubbles', 'Albert', 'Bad News', 'Bells', 'Boing',
+      'Deranged', 'Good News', 'Hysterical', 'Junior', 'Organ', 'Pipe Organ',
+      'Trinoids', 'Whisper', 'Wobble'
+    ];
+
+    let speechSpeed = 0.94;
+    let speechExpr = 'excited';
+    let availableVoices = [];
+    let selectedVoice = null;
+
+    function sanitizeForSpeech(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji}\u200d\ufe0f]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function loadVoices() {
+      const sel = document.getElementById('voice-select');
+      if (!('speechSynthesis' in window)) {
+        sel.innerHTML = '<option>Voice not supported</option>';
+        return;
+      }
+      const raw = window.speechSynthesis.getVoices() || [];
+      if (!raw.length) return;
+
+      const filtered = raw.filter(v => {
+        const nameLower = v.name.toLowerCase();
+        if (NOVELTY_VOICES.some(bad => nameLower.includes(bad.toLowerCase()))) return false;
+        return /^en([-_]|$)/i.test(v.lang);
+      });
+
+      const list = (filtered.length ? filtered : raw).slice();
+      list.sort((a, b) => {
+        const score = v => {
+          let s = 0;
+          if (/^en([-_]|$)/i.test(v.lang)) s += 10;
+          if (v.localService) s += 6;
+          if (/natural|enhanced|premium|samantha|ava|allison|google|aria|jenny|karen|moira/i.test(v.name)) s += 8;
+          return s;
+        };
+        return score(b) - score(a);
+      });
+
+      availableVoices = list;
+      const prevName = selectedVoice ? selectedVoice.name : '';
+      sel.innerHTML = '';
+      availableVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+
+      const keepIdx = availableVoices.findIndex(v => v.name === prevName);
+      selectedVoice = availableVoices[keepIdx >= 0 ? keepIdx : 0] || null;
+      sel.value = String(keepIdx >= 0 ? keepIdx : 0);
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    document.getElementById('voice-select').addEventListener('change', (e) => {
+      selectedVoice = availableVoices[Number(e.target.value)] || null;
+    });
+
+    document.querySelectorAll('[data-speed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chimeTap();
+        document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        speechSpeed = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    document.querySelectorAll('[data-expr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chimeTap();
+        document.querySelectorAll('[data-expr]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        speechExpr = btn.dataset.expr;
+      });
+    });
+
+    function speakText(rawText, onDone) {
+      const clean = sanitizeForSpeech(rawText);
+      if (!clean || !('speechSynthesis' in window)) {
+        if (onDone) onDone();
+        return;
+      }
+      window.speechSynthesis.cancel();
+
+      // Split into clauses while keeping punctuation
+      const clauses = clean.match(/[^.!?]+[.!?]*/g) || [clean];
+      let idx = 0;
+
+      function nextClause() {
+        if (idx >= clauses.length) {
+          if (onDone) onDone();
+          return;
+        }
+        const chunk = clauses[idx++].trim();
+        if (!chunk) { nextClause(); return; }
+
+        const u = new SpeechSynthesisUtterance(chunk);
+        if (selectedVoice) u.voice = selectedVoice;
+        u.lang = (selectedVoice && selectedVoice.lang) || 'en-US';
+
+        let pitch = speechExpr === 'excited' ? 1.12 : 1.0;
+        let rate = speechSpeed;
+        if (chunk.endsWith('!')) {
+          pitch += speechExpr === 'excited' ? 0.14 : 0.06;
+          rate = Math.min(1.18, rate + 0.04);
+        } else if (chunk.endsWith('?')) {
+          pitch += speechExpr === 'excited' ? 0.16 : 0.08;
+        }
+        u.pitch = pitch;
+        u.rate = rate;
+        u.onend = () => nextClause();
+        u.onerror = () => nextClause();
+        window.speechSynthesis.speak(u);
+      }
+      nextClause();
+    }
+
+    document.getElementById('test-voice-btn').addEventListener('click', () => {
+      chimeCorrect();
+      speakText("Hi friend! I am so excited to read The Thirsty Crow with you!");
+    });
+
+    /*************************************************************************
+     * 5. TAB NAVIGATION
+     *************************************************************************/
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chimeTap();
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${tab}`).classList.add('active');
+      });
+    });
+
+    /*************************************************************************
+     * 6. TAB 1: VOCABULARY (12 WORDS)
+     *************************************************************************/
+    const vocabGrid = document.getElementById('vocab-grid');
+    VOCAB_WORDS.forEach((item, idx) => {
+      const card = document.createElement('article');
+      card.className = `vocab-card ${item.color}`;
+      card.id = `vocab-card-${idx}`;
+      card.innerHTML = `
+        <div class="vocab-emoji">${item.emoji}</div>
+        <div class="vocab-word">${item.word}</div>
+        <div class="vocab-phonetic">(${item.phonetic})</div>
+        <div class="vocab-sentence">"${item.sentence}"</div>
+        <button type="button" class="btn btn-blue" data-word-idx="${idx}">🔊 Hear It!</button>
+      `;
+      vocabGrid.appendChild(card);
+    });
+
+    vocabGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-word-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.wordIdx);
+      const item = VOCAB_WORDS[idx];
+      chimeTap();
+      document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+      const card = document.getElementById(`vocab-card-${idx}`);
+      card.classList.add('speaking');
+      speakText(`${item.word}! ${item.sentence}`, () => card.classList.remove('speaking'));
+    });
+
+    let readingAll = false;
+    document.getElementById('hear-all-btn').addEventListener('click', () => {
+      if (readingAll) {
+        readingAll = false;
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+        document.getElementById('hear-all-btn').textContent = '🔊 Hear All Words';
+        return;
+      }
+      readingAll = true;
+      document.getElementById('hear-all-btn').textContent = '⏹️ Stop Reading';
+      let i = 0;
+      const step = () => {
+        if (!readingAll || i >= VOCAB_WORDS.length) {
+          readingAll = false;
+          document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+          document.getElementById('hear-all-btn').textContent = '🔊 Hear All Words';
+          return;
+        }
+        document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('speaking'));
+        const card = document.getElementById(`vocab-card-${i}`);
+        card.classList.add('speaking');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const item = VOCAB_WORDS[i++];
+        speakText(`${item.word}. ${item.sentence}`, () => setTimeout(step, 250));
+      };
+      step();
+    });
+
+    /*************************************************************************
+     * 7. TAB 2: INTERACTIVE QUIZ (9 QUESTIONS)
+     *************************************************************************/
+    let currentQ = 0;
+    const solvedQ = new Set();
+
+    function renderJumpBar() {
+      const bar = document.getElementById('jump-bar');
+      bar.innerHTML = '';
+      QUIZ_QUESTIONS.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'jump-btn' + (idx === currentQ ? ' current' : '') + (solvedQ.has(idx) ? ' done' : '');
+        b.textContent = String(idx + 1);
+        b.addEventListener('click', () => {
+          chimeTap();
+          currentQ = idx;
+          renderQuiz();
+        });
+        bar.appendChild(b);
+      });
+      document.getElementById('star-tracker').textContent = `⭐ ${solvedQ.size} / ${QUIZ_QUESTIONS.length} Stars`;
+    }
+
+    function renderQuiz() {
+      renderJumpBar();
+      const qData = QUIZ_QUESTIONS[currentQ];
+      document.getElementById('quiz-scene').textContent = qData.scene;
+      document.getElementById('quiz-question').textContent = `Q${currentQ + 1}. ${qData.q}`;
+      const fb = document.getElementById('quiz-feedback');
+      fb.textContent = '';
+      fb.className = 'feedback-box';
+
+      const optsWrap = document.getElementById('quiz-options');
+      optsWrap.innerHTML = '';
+      qData.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.innerHTML = `<span class="opt-emoji">${opt.emoji}</span><span>${opt.label}</span>`;
+        b.addEventListener('click', () => {
+          if (opt.correct) {
+            b.classList.add('correct');
+            const praise = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+            fb.textContent = `⭐ ${praise}`;
+            fb.className = 'feedback-box feedback-ok';
+            chimeCorrect();
+            launchConfetti(55);
+            solvedQ.add(currentQ);
+            renderJumpBar();
+            speakText(`${praise} ${opt.label}!`);
+          } else {
+            b.classList.add('wrong');
+            fb.textContent = "Almost! Let's try again!";
+            fb.className = 'feedback-box feedback-try';
+            chimeWrong();
+            speakText("Almost! Let's try again!");
+            setTimeout(() => b.classList.remove('wrong'), 700);
+          }
+        });
+        optsWrap.appendChild(b);
+      });
+    }
+
+    document.getElementById('quiz-hear-btn').addEventListener('click', () => {
+      chimeTap();
+      speakText(QUIZ_QUESTIONS[currentQ].q);
+    });
+    document.getElementById('prev-q-btn').addEventListener('click', () => {
+      chimeTap();
+      currentQ = (currentQ - 1 + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+    });
+    document.getElementById('next-q-btn').addEventListener('click', () => {
+      chimeTap();
+      currentQ = (currentQ + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+    });
+    renderQuiz();
+
+    /*************************************************************************
+     * 8. TAB 3: ACTIVITIES
+     *************************************************************************/
+    // --- Activity 1: Pitcher Simulator ---
+    const MAX_PEBBLES = 6;
+    let pebbleCount = 0;
+    const PEBBLE_POS = [
+      { cx: 100, cy: 222 },
+      { cx: 132, cy: 224 },
+      { cx: 116, cy: 210 },
+      { cx: 92,  cy: 205 },
+      { cx: 142, cy: 206 },
+      { cx: 120, cy: 194 }
+    ];
+
+    function updatePitcherUI() {
+      const waterY = 200 - pebbleCount * 18;
+      document.getElementById('water-rect').setAttribute('y', String(waterY));
+      document.getElementById('water-wave').setAttribute('cy', String(waterY));
+      const status = document.getElementById('pitcher-status');
+      const dropBtn = document.getElementById('drop-pebble-btn');
+      if (pebbleCount >= MAX_PEBBLES) {
+        status.textContent = "Yay! The water is high! The crow can drink!";
+        dropBtn.disabled = true;
+        dropBtn.style.opacity = '0.6';
+        document.getElementById('svg-crow').textContent = '🥳';
+      } else {
+        status.textContent = `Keep dropping! Pebbles: ${pebbleCount} / ${MAX_PEBBLES}`;
+        dropBtn.disabled = false;
+        dropBtn.style.opacity = '1';
+        document.getElementById('svg-crow').textContent = '🐦‍⬛';
+      }
+    }
+
+    document.getElementById('drop-pebble-btn').addEventListener('click', () => {
+      if (pebbleCount >= MAX_PEBBLES) return;
+      const pos = PEBBLE_POS[pebbleCount];
+      pebbleCount++;
+      chimePlop();
+
+      const layer = document.getElementById('pebbles-layer');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      p.setAttribute('cx', String(pos.cx));
+      p.setAttribute('cy', String(pos.cy));
+      p.setAttribute('rx', '13');
+      p.setAttribute('ry', '9');
+      p.setAttribute('fill', pebbleCount % 2 === 0 ? '#64748b' : '#94a3b8');
+      p.setAttribute('stroke', '#334155');
+      p.setAttribute('stroke-width', '2');
+      layer.appendChild(p);
+
+      updatePitcherUI();
+      if (pebbleCount === MAX_PEBBLES) {
+        chimeCorrect();
+        launchConfetti(80);
+        speakText("Yay! The water rose up high! Now the clever crow can drink!");
+      } else {
+        speakText(`Plop! ${pebbleCount}!`);
+      }
+    });
+
+    document.getElementById('reset-pitcher-btn').addEventListener('click', () => {
+      chimeTap();
+      pebbleCount = 0;
+      document.getElementById('pebbles-layer').innerHTML = '';
+      updatePitcherUI();
+    });
+    updatePitcherUI();
+
+    // --- Activity 2: Opposites Match ---
+    const OPP_PAIRS = [
+      { left: "⬇️ Low",    right: "⬆️ High",   id: 1 },
+      { left: "🔥 Hot",    right: "❄️ Cool",   id: 2 },
+      { left: "🐘 Big",    right: "🐭 Little", id: 3 },
+      { left: "😢 Sad",    right: "😊 Happy",  id: 4 }
+    ];
+    let selLeft = null;
+    const matchedOpp = new Set();
+
+    function renderOpposites() {
+      const lCol = document.getElementById('opp-left');
+      const rCol = document.getElementById('opp-right');
+      lCol.innerHTML = '';
+      rCol.innerHTML = '';
+      const shuffledRight = [OPP_PAIRS[2], OPP_PAIRS[0], OPP_PAIRS[3], OPP_PAIRS[1]];
+
+      OPP_PAIRS.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'match-btn' + (matchedOpp.has(p.id) ? ' matched' : selLeft === p.id ? ' selected' : '');
+        b.textContent = p.left;
+        b.addEventListener('click', () => {
+          if (matchedOpp.has(p.id)) return;
+          chimeTap();
+          selLeft = p.id;
+          renderOpposites();
+        });
+        lCol.appendChild(b);
+      });
+
+      shuffledRight.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'match-btn' + (matchedOpp.has(p.id) ? ' matched' : '');
+        b.textContent = p.right;
+        b.addEventListener('click', () => {
+          if (matchedOpp.has(p.id) || !selLeft) return;
+          const msg = document.getElementById('opp-msg');
+          if (selLeft === p.id) {
+            matchedOpp.add(p.id);
+            selLeft = null;
+            chimeCorrect();
+            msg.textContent = "Great match!";
+            msg.className = 'feedback-box feedback-ok';
+            speakText("Great match!");
+            if (matchedOpp.size === OPP_PAIRS.length) {
+              launchConfetti(50);
+              msg.textContent = "Woohoo! You matched all opposites!";
+            }
+            renderOpposites();
+          } else {
+            chimeWrong();
+            msg.textContent = "Try another pair!";
+            msg.className = 'feedback-box feedback-try';
+            speakText("Try another pair!");
+          }
+        });
+        rCol.appendChild(b);
+      });
+    }
+    renderOpposites();
+
+    // --- Activity 3: Feelings Match ---
+    const FEELINGS = [
+      { prompt: "Searching with no water:", answer: "🥵", options: ["🥵", "🥳", "😴"], word: "Thirsty and sad!" },
+      { prompt: "Finding the big pitcher:", answer: "🤩", options: ["😢", "🤩", "🥶"], word: "Excited!" },
+      { prompt: "Dropping pebbles & drinking:", answer: "😊", options: ["😡", "😴", "😊"], word: "Happy and proud!" }
+    ];
+    const feelWrap = document.getElementById('feelings-container');
+    FEELINGS.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'feel-row';
+      row.innerHTML = `<div class="feel-prompt">${f.prompt}</div><div class="mini-btns"></div>`;
+      const btns = row.querySelector('.mini-btns');
+      f.options.forEach(em => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mini-btn';
+        b.style.fontSize = '1.8rem';
+        b.textContent = em;
+        b.addEventListener('click', () => {
+          if (em === f.answer) {
+            b.classList.add('ok');
+            chimeCorrect();
+            speakText(`Yes! ${f.word}`);
+          } else {
+            b.classList.add('bad');
+            chimeWrong();
+            setTimeout(() => b.classList.remove('bad'), 600);
+          }
+        });
+        btns.appendChild(b);
+      });
+      feelWrap.appendChild(row);
+    });
+
+    // --- Activity 4: Rhyming Words ---
+    const RHYMES = [
+      { word: "Crow", answer: "Low", options: ["Low", "Cat"] },
+      { word: "Day",  answer: "Way", options: ["Dog", "Way"] },
+      { word: "Pot",  answer: "Hot", options: ["Hot", "Cup"] }
+    ];
+    const rhymeWrap = document.getElementById('rhyme-container');
+    RHYMES.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'rhyme-row';
+      row.innerHTML = `<div class="rhyme-prompt">What rhymes with <strong>${r.word}</strong>?</div><div class="mini-btns"></div>`;
+      const btns = row.querySelector('.mini-btns');
+      r.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mini-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          if (opt === r.answer) {
+            b.classList.add('ok');
+            chimeCorrect();
+            speakText(`Yes! ${r.word} rhymes with ${opt}!`);
+          } else {
+            b.classList.add('bad');
+            chimeWrong();
+            speakText(`Try again! What rhymes with ${r.word}?`);
+            setTimeout(() => b.classList.remove('bad'), 600);
+          }
+        });
+        btns.appendChild(b);
+      });
+      rhymeWrap.appendChild(row);
+    });
+
+    // --- Activity 5: Count the Pebbles (1 to 5) ---
+    let nextCount = 1;
+    function renderCount() {
+      const row = document.getElementById('count-row');
+      const msg = document.getElementById('count-msg');
+      row.innerHTML = '';
+      msg.textContent = 'Tap pebble number 1!';
+      msg.className = 'feedback-box';
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pebble-btn';
+        b.textContent = String(i);
+        b.addEventListener('click', () => {
+          if (i === nextCount) {
+            b.classList.add('counted');
+            chimeToneForCount(i);
+            speakText(String(i));
+            nextCount++;
+            if (nextCount > 5) {
+              msg.textContent = 'Yay! You counted 1, 2, 3, 4, 5!';
+              msg.className = 'feedback-box feedback-ok';
+              launchConfetti(45);
+              speakText('Yay! You counted one to five!');
+            } else {
+              msg.textContent = `Great! Now tap number ${nextCount}!`;
+            }
+          } else if (i > nextCount) {
+            chimeWrong();
+            msg.textContent = `Let's tap number ${nextCount} first!`;
+          }
+        });
+        row.appendChild(b);
+      }
+    }
+    function chimeToneForCount(n) {
+      const notes = [392, 440, 493.88, 523.25, 587.33];
+      playTone(notes[n - 1] || 523.25, 0.2, 'triangle', 0, 0.14);
+    }
+    document.getElementById('reset-count-btn').addEventListener('click', () => {
+      chimeTap();
+      nextCount = 1;
+      renderCount();
+    });
+    renderCount();
+
+    // --- Activity 6: Story Sequence ---
+    const SEQ_EVENTS = [
+      { order: 1, emoji: "🥵🐦‍⬛", text: "Crow is thirsty" },
+      { order: 2, emoji: "🏺👀",   text: "Finds a pitcher" },
+      { order: 3, emoji: "🪨💧",   text: "Drops pebbles" },
+      { order: 4, emoji: "🥤🕊️",   text: "Drinks water & flies away!" }
+    ];
+    let nextSeq = 1;
+    function renderSequence() {
+      const grid = document.getElementById('seq-grid');
+      const msg = document.getElementById('seq-msg');
+      grid.innerHTML = '';
+      msg.textContent = 'What happened FIRST?';
+      msg.className = 'feedback-box';
+      const shuffled = [SEQ_EVENTS[2], SEQ_EVENTS[0], SEQ_EVENTS[3], SEQ_EVENTS[1]];
+      shuffled.forEach(ev => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'seq-btn';
+        b.innerHTML = `<span class="seq-emoji">${ev.emoji}</span><span>${ev.text}</span>`;
+        b.addEventListener('click', () => {
+          if (b.classList.contains('ordered')) return;
+          if (ev.order === nextSeq) {
+            b.classList.add('ordered');
+            const badge = document.createElement('span');
+            badge.className = 'seq-badge';
+            badge.textContent = String(ev.order);
+            b.appendChild(badge);
+            chimeCorrect();
+            speakText(`Number ${ev.order}! ${ev.text}`);
+            nextSeq++;
+            if (nextSeq > 4) {
+              msg.textContent = 'Woohoo! You put the whole story in order!';
+              msg.className = 'feedback-box feedback-ok';
+              launchConfetti(70);
+            } else {
+              msg.textContent = `Awesome! What happened #${nextSeq}?`;
+            }
+          } else {
+            chimeWrong();
+            msg.textContent = "Not yet! What happened before that?";
+            msg.className = 'feedback-box feedback-try';
+          }
+        });
+        grid.appendChild(b);
+      });
+    }
+    document.getElementById('reset-seq-btn').addEventListener('click', () => {
+      chimeTap();
+      nextSeq = 1;
+      renderSequence();
+    });
+    renderSequence();
+  </script>
+</body>
+</html>
